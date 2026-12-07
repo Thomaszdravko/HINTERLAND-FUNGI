@@ -4,26 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hinterland Fungi Tours</title>
-		
-		<meta name="description" content="Discover the hidden world of fungi.">
-
-<meta property="og:title" content="Hinterland Fungi Tours">
-<meta property="og:description" content="Discover the hidden world of fungi.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.hinterlandfungi.com/">
-		
     <link rel="icon" type="image/png" href="SIX_6F1E7334-7A22-45DE-9A6D-589FB047C943.png">
     <style>
         :root {
-            --bgOverlay: rgba(0,0,0,0.62);
-            --panel: rgba(255,255,255,0.92);
-            --panel2: rgba(255,255,255,0.90);
-            --text: #222;
-            --muted: #666;
-            --accent: #B9C8A0;
-            --accent2: #9EAF86;
-            --border: rgba(0,0,0,0.10);
-            --shadow: 0 6px 18px rgba(0,0,0,0.22);
+            --accent: #d89b3c;
+            --accent-dark: #b7791f;
+            --text-dark: #222;
+            --text-light: #f5f5f5;
+            --panel: rgba(255, 255, 255, 0.92);
+            --panel-dark: rgba(0, 0, 0, 0.82);
+            --shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
             --radius: 12px;
             --content-width: 820px;
             --desktop-header-width: 1180px;
@@ -35,27 +25,16 @@
 
         html {
             scroll-behaviour: smooth;
-            margin: 0;
-            padding: 0;
         }
 
         body {
-            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            font-family: Arial, sans-serif;
             margin: 0;
             padding: 0;
             line-height: 1.6;
-            min-height: 100vh;
-            color: var(--text);
             background: url('0027015A-CFA3-4237-AD58-B7418E9B049E.jpeg') no-repeat center center fixed;
             background-size: cover;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            background: var(--bgOverlay);
-            z-index: -1;
+            color: var(--text-dark);
         }
 
         .top-stack {
@@ -82,10 +61,10 @@
             justify-content: center;
             align-items: center;
             gap: 18px;
-            background: rgba(0,0,0,0.96);
+            background: rgba(0, 0, 0, 0.95);
             padding: 3px 16px 8px;
             margin-top: 0;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
             color: var(--accent);
         }
 
@@ -99,7 +78,6 @@
         }
 
         .nav-container a:hover {
-            color: var(--accent2);
             text-decoration: underline;
         }
 
@@ -112,21 +90,19 @@
 
         .container,
         .section,
-        .ticket-section,
-        .field-notes-callout {
+        .ticket-section {
             width: min(1100px, 92%);
             margin: 18px auto;
             background: var(--panel);
             padding: 24px;
             border-radius: var(--radius);
             box-shadow: var(--shadow);
-            border: 1px solid var(--border);
         }
 
         .title {
             font-size: 1.9em;
             margin: 0 0 16px 0;
-            color: var(--text);
+            color: #222;
             text-align: center;
         }
 
@@ -136,11 +112,7 @@
         }
 
         .text-column p,
-        .text-column ul,
-        .section p,
-        .ticket-section p,
-        .gift-certificate-container p {
-            color: var(--text);
+        .text-column ul {
             max-width: 100%;
         }
 
@@ -167,72 +139,10 @@
             transform: scale(1.08);
         }
 
-        .field-notes-callout {
-            text-align: center;
-            background: var(--panel2);
-        }
-
-        .field-notes-callout p {
-            margin: 0 0 14px;
-            font-size: 1rem;
-            color: var(--text);
-        }
-
-        .field-notes-open-text {
-            margin: 0 0 10px;
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--text);
-        }
-
-        .field-notes-banner-link {
-            display: block;
-            width: min(420px, 100%);
-            margin: 0 auto;
-            padding: 12px 14px;
-            background: var(--accent);
-            text-decoration: none;
-            line-height: 0;
-            border-radius: 18px;
-            overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.18);
-            transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
-        }
-
-        .field-notes-banner-link:hover {
-            transform: translateY(-1px);
-            opacity: 0.98;
-            background: var(--accent2);
-        }
-
-        .field-notes-banner-link img {
-            display: block;
-            width: 100%;
-            max-width: 320px;
-            height: auto;
-            margin: 0 auto;
-            border-radius: 10px;
-        }
-
-        .field-notes-learn-more {
-            margin: 10px 0 0;
-            font-size: 0.95rem;
-        }
-
-        .field-notes-learn-more a {
-            color: #4d6840;
-            text-decoration: none;
-        }
-
-        .field-notes-learn-more a:hover {
-            color: #3f5733;
-            text-decoration: underline;
-        }
-
         .ticket-section {
             text-align: center;
             margin-top: 20px;
-            background: var(--panel);
+            background: rgba(255, 255, 255, 0.94);
         }
 
         .circle-image {
@@ -261,18 +171,18 @@
             padding: 14px;
             text-align: center;
             border: 2px solid var(--accent);
-            border-radius: 12px;
+            border-radius: 8px;
             font-size: 1.05em;
-            font-weight: 700;
+            font-weight: bold;
             text-decoration: none;
             color: #111;
-            background: var(--accent);
-            transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+            background: #fff;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
         }
 
         .ticket-button:hover {
-            background: var(--accent2);
-            border-color: var(--accent2);
+            background-color: #111;
+            color: #fff;
             transform: translateY(-1px);
         }
 
@@ -286,7 +196,7 @@
             width: 100%;
             height: auto;
             border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
         }
 
         .gift-certificate-container {
@@ -300,7 +210,7 @@
             height: auto;
             border-radius: 10px;
             margin-bottom: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
         }
 
         .gift-certificate-container p {
@@ -315,22 +225,6 @@
             border-radius: 10px;
         }
 
-        .booklet-image {
-            display: block;
-            width: 100%;
-            max-width: 180px;
-            height: auto;
-            margin: 18px 0 10px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.18);
-            cursor: pointer;
-            transition: transform 0.2s ease;
-        }
-
-        .booklet-image:hover {
-            transform: scale(1.02);
-        }
-
         .mushroom-bullet-list {
             list-style: none;
             padding: 0;
@@ -342,7 +236,6 @@
             align-items: center;
             margin-bottom: 10px;
             text-align: left;
-            color: var(--text);
         }
 
         .mushroom-bullet-list img {
@@ -427,21 +320,19 @@
             text-align: center;
             margin: 20px auto;
             padding: 24px;
-            background: rgba(255,255,255,0.92);
-            color: var(--text);
+            background: rgba(34, 34, 34, 0.92);
+            color: white;
             border-radius: var(--radius);
             box-shadow: var(--shadow);
-            border: 1px solid var(--border);
         }
 
         footer a {
-            color: #4d6840;
+            color: var(--accent);
             text-decoration: none;
             margin: 0 5px;
         }
 
         footer a:hover {
-            color: #3f5733;
             text-decoration: underline;
         }
 
@@ -463,7 +354,7 @@
             z-index: 1000;
             inset: 0;
             overflow: auto;
-            background-color: rgba(0,0,0,0.9);
+            background-color: rgba(0, 0, 0, 0.9);
             color: white;
             padding: 24px;
         }
@@ -490,35 +381,23 @@
         }
 
         .terms-modal-content {
-            background: rgba(255,255,255,0.97);
-            color: var(--text);
+            background-color: rgba(255, 255, 255, 0.96);
+            color: black;
             margin: 6% auto;
             padding: 24px;
             border-radius: 12px;
-            width: min(92%, 980px);
+            width: min(80%, 600px);
             text-align: left;
             position: relative;
-            border: 1px solid var(--border);
         }
 
         .terms-modal-content h2,
         .terms-modal-content h3 {
             text-align: center;
-            color: #4d6840;
         }
 
         .terms-modal-content p {
             margin: 10px 0;
-            color: var(--text);
-        }
-
-        .field-notes-modal-content p {
-            margin: 0 0 14px;
-            color: var(--text);
-        }
-
-        .field-notes-modal-content p:last-child {
-            margin-bottom: 0;
         }
 
         .close {
@@ -554,8 +433,7 @@
             .container,
             .ticket-section,
             .section,
-            footer,
-            .field-notes-callout {
+            footer {
                 width: 94%;
                 padding: 18px;
             }
@@ -607,7 +485,7 @@
             }
 
             .nav-container a {
-                font-size: 0.82em;
+                font-size: 0.88em;
             }
 
             .photo-grid-tour {
@@ -632,25 +510,13 @@
                 margin-top: 10px;
                 margin-bottom: 14px;
             }
-
-            .field-notes-banner-link {
-                width: 100%;
-            }
-
-            .field-notes-banner-link img {
-                max-width: 260px;
-            }
-
-            .booklet-image {
-                max-width: 160px;
-            }
         }
     </style>
 </head>
 <body>
     <div class="top-stack">
         <header>
-            <img src="IMG_0934.jpeg" alt="Hinterland Fungi">
+            <img src="SIX_5A9EDC19-61E8-472C-9A96-188AA94AA3C9.jpeg" alt="Hinterland Fungi">
         </header>
 
         <div class="nav-container">
@@ -669,18 +535,37 @@
         <a href="https://www.facebook.com/hinterlandfungi" target="_blank">
             <img src="49E779AA-3C3F-44D9-9759-A6B8F67884BD.png" alt="Facebook">
         </a>
-    </div>
-
-    <div class="field-notes-callout">
-        <p>Level up your observations! Record detailed descriptions of fungi step-by-step.</p>
-        <p class="field-notes-learn-more"><a href="#" onclick="showFieldNotesModal(); return false;"><b>Learn more</b></a></p>
-        <a href="https://www.hinterlandfungi.com/fieldnotes" class="field-notes-banner-link">
-            <img src="SIX_F7ECA614-FF67-41C4-B399-A1230042340F.png" alt="Try Fungi Field Notes">
+        <a href="https://www.tiktok.com/@hinterlandfungi" target="_blank">
+            <img src="20405ADF-DFE6-40AF-B9F4-4A301FC272F0.png" alt="TikTok">
         </a>
     </div>
 
+    <!-- Original Fungi Field Notes block. -->
+    <div id="field-notes" class="section">
+        <div class="text-column" style="max-width: 760px; text-align: center;">
+            <p>Level up your observations! Fungi Field Notes is a web app that guides you step by step through describing the fungi you find. Copy your descriptions into iNaturalist, or save the app to your phone’s home screen to use it offline.</p>
+            <a href="https://www.hinterlandfungi.com/fieldnotes">
+                <img src="SIX_2BC4B4F9-9CCE-4BCC-84B9-0F1385AC66F1.jpeg"
+                     class="top-image" alt="Fungi Field Notes" style="display: block; width: 100%;">
+            </a>
+        </div>
+    </div>
+
+    <!-- Australian Fungal Diversity Initiative -->
+    <div id="afdi" class="section">
+        <div class="text-column" style="max-width: 760px; text-align: center;">
+            <p>The AFDI is a volunteer-led project that documents native fungi across Australia by collecting specimens and sequencing their DNA. Click the link to find out how you can contribute by becoming a collector or making a donation.</p>
+            <a href="https://ausfungi.org/" aria-label="Visit the Australian Fungal Diversity Initiative"
+               style="display: flex; align-items: center; justify-content: center;
+                      background: #a6b98d; border-radius: 10px; padding: 6px 18px; margin-bottom: 5px;">
+                <img src="IMG_6492.png" alt="Australian Fungal Diversity Initiative"
+                     style="display: block; width: 87.5px; max-width: 100%; height: auto;">
+            </a>
+        </div>
+    </div>
+
     <div id="sessions" class="ticket-section">
-        <img src="SIX_C022936A-9E60-44F3-AE2D-6D8117EC9541.png" alt="Upcoming Sessions" class="circle-image">
+        <img src="89866CEA-6621-472C-AFCE-A3B182112572.jpeg" alt="Upcoming Sessions" class="circle-image">
         <h2 class="title">Upcoming Sessions</h2>
 
         <div class="text-column">
@@ -689,24 +574,37 @@
         </div>
 
         <div class="ticket-buttons">
-            <a href="https://www.trybooking.com/DMPZN" class="ticket-button">No Upcoming Sessions</a>
+            <a href="https://www.trybooking.com/DKJMA" class="ticket-button">N/A</a>
         </div>
 
         <div class="poster">
-            <img src="IMG_0935.jpeg" alt="Tour Poster">
+            <img src="SIX_39B7344C-C6BF-406F-B805-C2A14A013181.jpeg" alt="Tour Poster">
         </div>
+
+        <h2 class="title" style="margin-top: 20px;">Gift Certificates</h2>
+
+        <div class="gift-certificate-container">
+            <div class="text-column">
+                <p style="text-align: left;">Looking for the perfect gift for a fungi enthusiast? Gift certificates are now available! They are valid for 6 months and can be redeemed for any of our scheduled tours.</p>
+            </div>
+
+            <a href="https://www.trybooking.com/events/giftcertificate/216785" target="_blank">
+                <img src="697E8DA5-970F-466A-B0FC-AA2B83667B71.jpeg" alt="Gift Certificate" class="rect-image">
+            </a>
+            <a href="https://www.trybooking.com/events/giftcertificate/216785" class="ticket-button">Buy Now</a>
+            <p></p>
+        </div>
+    </div>
 
     <div id="tour-info" class="section">
         <h2 class="title">Tour Information</h2>
 
         <div class="text-column">
             <p>Explore stunning biodiversity across a range of ecosystems in the Gold Coast Hinterland. Our tours run for approximately 2.5 hours, and in that time, you will learn about the ecology of fungi, how to identify a variety of species in the field, and how to be a citizen scientist contributing to our understanding of Australian taxonomy.</p>
-            <p>Learn how to search for wild mushrooms, including prized edible species (please note collection of fungi is not allowed on the tour). Receive tips for photography and participate in a Q&amp;A session where you can access local knowledge and get answers to all of your mushroom-related questions. Participants each receive a copy our handbook: <em>An Introduction to Mushroom Identification</em>.</p>
-
-            <img src="985B7A79-17ED-4115-9DC1-33787DD7C70A.png" alt="Tour booklet" class="booklet-image">
+            <p>Learn how to search for wild mushrooms, including prized edible species (please note collection of fungi is not allowed on the tour). Receive tips for photography and participate in a Q&amp;A session where you can access local knowledge and get answers to all of your mushroom-related questions!</p>
 
             <ul class="mushroom-bullet-list">
-                <li><img src="7D676795-0A60-4C01-B963-E78625760AB4.png" alt="Bullet"> Private tours available upon request</li>
+                <li><img src="7D676795-0A60-4C01-B963-E78625760AB4.png" alt="Bullet"> Private foraging tours available upon request</li>
                 <li><img src="7D676795-0A60-4C01-B963-E78625760AB4.png" alt="Bullet"> Children welcome (parent supervision required)</li>
                 <li><img src="7D676795-0A60-4C01-B963-E78625760AB4.png" alt="Bullet"> Public liability insurance</li>
                 <li><img src="7D676795-0A60-4C01-B963-E78625760AB4.png" alt="Bullet"> National Parks Commercial Activities Permit</li>
@@ -742,10 +640,10 @@
         <h2 class="title">Bio</h2>
 
         <div class="text-column">
-            <p>Thomas Zdravko is a Gold Coast Hinterland-based fungi expert, educator, and forager. He is passionate about helping people better understand and appreciate fungi through workshops, presentations, and guided forays focused on identification and ecology.</p>
+            <p>Thomas Zdravko is a fungi expert and educator based in the Gold Coast Hinterland. Passionate about building public awareness of fungi and their important role in the ecosystem, Thomas specialises in the identification and taxonomy of native Australian fungi, as well as foraging for edible species.</p>
             <p>
                 Thomas is the founder and an administrator of
-                <a href="https://www.facebook.com/share/g/1519rnQskf/?mibextid=K35XfP" target="_blank" style="color: #4d6840; text-decoration: none;">Australia &amp; New Zealand Fungus Identification</a>,
+                <a href="https://www.facebook.com/share/g/1519rnQskf/?mibextid=K35XfP" target="_blank" style="color: #d89b3c; text-decoration: none;">Australia &amp; New Zealand Fungus Identification</a> -
                 the largest fungi identification Facebook group in Australia, with over 60,000 members.
             </p>
         </div>
@@ -766,12 +664,15 @@
             <a href="https://www.facebook.com/hinterlandfungi" target="_blank">
                 <img src="49E779AA-3C3F-44D9-9759-A6B8F67884BD.png" alt="Facebook">
             </a>
+            <a href="https://www.tiktok.com/@hinterlandfungi" target="_blank">
+                <img src="20405ADF-DFE6-40AF-B9F4-4A301FC272F0.png" alt="TikTok">
+            </a>
         </div>
         <div class="logo-container">
             <img src="FD5763CA-59D0-4837-82D9-A031284055AB.png" alt="Hinterland Fungi Logo">
         </div>
         <p style="margin-top: 10px;">ABN: 96 165 730 155</p>
-        <p>© 2026 Hinterland Fungi. All rights reserved.</p>
+        <p>© 2024 Hinterland Fungi. All rights reserved.</p>
         <p><a href="#" onclick="showTermsModal(); return false;">Terms &amp; Conditions</a></p>
     </footer>
 
@@ -794,18 +695,6 @@
             <h3>Refund Policy:</h3>
             <p>We offer refunds and session transfers up to 24 hours prior to the event. Unfortunately, due to our limited capacity and waiting list, we cannot offer refunds or transfers after this time.</p>
             <p>The operator may cancel the tour if tracks are closed or due to extenuating circumstances. In this instance, the participant will be offered a full refund or the option to transfer their booking to an available future date.</p>
-        </div>
-    </div>
-
-    <div id="field-notes-modal" class="modal">
-        <div class="terms-modal-content field-notes-modal-content">
-            <span class="close" onclick="closeFieldNotesModal()">&times;</span>
-            <h2>About</h2>
-            <p>Fungi Field Notes is designed to help beginners, seasoned field researchers, and everyone in between by replacing paper observation sheets with a convenient digital observation tool. It guides users step by step through the process of documenting the macro characteristics and supporting information needed for a proper scientific description, then automatically generates either a detailed list description or a polished written description that can be saved to a foray log or exported to iNaturalist.</p>
-            <p>Because the information is recorded in a clear, structured way, it is far easier to compare against fungal keys and reference material than rough handwritten notes or photo-only observations. It is useful for mycological societies and forays, as an educational tool, or simply for the fungi nerd who wants to level up their observation skills. Because so many fungi remain undocumented or poorly documented, this kind of structured field data can be extremely valuable.</p>
-            <p>You can also save Fungi Field Notes to your phone like an app for quick access in the field.</p>
-            <p><strong>On iPhone or iPad:</strong> open it in Safari, tap the Share button, then choose Add to Home Screen.<br><strong>On Android:</strong> open it in Chrome, tap the menu, then choose Add to Home screen or Install app.</p>
-            <p>Fungi Field Notes is currently in beta testing, and we are keen for community feedback. If you notice bugs, missing features, awkward wording, or have ideas for improvement, we would love to hear from you.</p>
         </div>
     </div>
 
@@ -841,20 +730,9 @@
             document.body.style.overflow = '';
         }
 
-        function showFieldNotesModal() {
-            document.getElementById('field-notes-modal').style.display = 'block';
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeFieldNotesModal() {
-            document.getElementById('field-notes-modal').style.display = 'none';
-            document.body.style.overflow = '';
-        }
-
         window.onclick = function(event) {
             var imageModal = document.getElementById('image-modal');
             var termsModal = document.getElementById('terms-modal');
-            var fieldNotesModal = document.getElementById('field-notes-modal');
 
             if (event.target === imageModal) {
                 closeModal();
@@ -863,17 +741,12 @@
             if (event.target === termsModal) {
                 closeTermsModal();
             }
-
-            if (event.target === fieldNotesModal) {
-                closeFieldNotesModal();
-            }
         };
 
         window.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
                 closeModal();
                 closeTermsModal();
-                closeFieldNotesModal();
             }
         });
     </script>

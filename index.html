@@ -511,29 +511,10 @@
                 margin-bottom: 14px;
             }
         }
-
-
-        /* FIELD NOTES GREEN BOX */
-        #field-notes .text-column > a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 72px;
-            background-color: #a6b98d;
-            border-radius: 10px;
-            padding: 6px 18px;
-            margin-bottom: 5px;
+            #field-notes .text-column > a > img {
+            filter: brightness(0);
         }
-
-        #field-notes .text-column > a > img {
-            display: block;
-            width: 100%;
-            max-width: 345px;
-            height: 60px;
-            object-fit: contain;
-            margin: 0;
-        }
-    </style>
+    </style></style>
 </head>
 <body>
     <div class="top-stack">
@@ -566,8 +547,12 @@
     <div id="field-notes" class="section">
         <div class="text-column" style="max-width: 760px; text-align: center;">
             <p>Level up your observations! Fungi Field Notes is a web app that guides you step by step through describing the fungi you find. Copy your descriptions into iNaturalist, or save the app to your phone’s home screen to use it offline.</p>
-            <a href="https://www.hinterlandfungi.com/fieldnotes">
-                <img src="SIX_F7ECA614-FF67-41C4-B399-A1230042340F.png" alt="Fungi Field Notes">
+            <a href="https://www.hinterlandfungi.com/fieldnotes"
+               style="display: flex; align-items: center; justify-content: center;
+                      background: #a6b98d; border-radius: 10px; padding: 6px 18px; margin-bottom: 5px;">
+                <img src="SIX_F7ECA614-FF67-41C4-B399-A1230042340F.png" alt="Fungi Field Notes"
+                     style="display: block; width: 100%; max-width: 345px;
+                            height: 60px; object-fit: contain;">
             </a>
         </div>
     </div>

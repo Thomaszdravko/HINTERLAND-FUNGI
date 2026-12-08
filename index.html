@@ -679,13 +679,16 @@
 </style>
 <style>
     #field-notes .field-notes-learn-more {
-        margin: 0 auto 12px;
-        padding: 5px 12px;
+        margin: 0 auto 8px;
+        padding: 4px 10px;
+        min-height: 24px;
         border: 0;
         border-radius: 4px;
         background: transparent;
         color: var(--accent-dark);
         font: inherit;
+        font-size: .8125rem;
+        line-height: 1.25;
         font-weight: 700;
         text-decoration: underline;
         cursor: pointer;
@@ -890,10 +893,43 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .ticket-section p,
     .terms-modal-content p,
     .field-notes-modal-body p {
-        font-size: 1.0625rem;
-        line-height: 1.7;
+        font-size: .875rem;
+        line-height: 1.8;
+    }
+    #field-notes p,
+    #afdi p {
+        font-size: .8125rem;
+        line-height: 1.6;
+    }
+    #sessions p,
+    #tour-info p,
+    #tour-info .mushroom-bullet-list,
+    #bio p {
+        font-size: .9375rem;
     }
 </style>
+    <style>
+        .resource-preview {
+            width: min(100%, 56ch);
+            margin-inline: auto;
+        }
+        .resource-toggle {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--accent-dark);
+            font: inherit;
+            font-weight: 700;
+            text-decoration: underline;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .resource-toggle:focus-visible {
+            outline: 2px solid var(--accent-dark);
+            outline-offset: 2px;
+        }
+        #field-notes-learn-more:not([hidden]) { display: block; }
+    </style>
 </head>
 <body id="top">
     <div class="mast-space" aria-hidden="true"></div>
@@ -946,7 +982,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <!-- Fungi Field Notes -->
     <div id="field-notes" class="section">
         <div class="text-column" style="max-width: 760px; text-align: center;">
-            <p>Level up your observations! Fungi Field Notes is a web app that guides you step by step through describing the fungi you find. Copy your descriptions into iNaturalist, or save the app to your phone’s home screen to use it offline.</p>
+            <p id="field-notes-preview" class="resource-preview">Level up your observations! Fungi Field Notes is an app that guides you through describing the fungi you find.<span id="field-notes-rest"> Copy your descriptions into iNaturalist, or save the app to your phone’s home screen to use it offline.</span> <button type="button" class="resource-toggle" aria-expanded="false" aria-controls="field-notes-rest" data-resource="Fungi Field Notes" hidden>Read more</button></p>
             <button id="field-notes-learn-more" class="field-notes-learn-more" type="button"
                     aria-haspopup="dialog" aria-controls="field-notes-modal">Learn more</button>
             <a href="https://www.hinterlandfungi.com/fieldnotes"
@@ -962,7 +998,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <!-- Australian Fungal Diversity Initiative -->
     <div id="afdi" class="section">
         <div class="text-column" style="max-width: 760px; text-align: center;">
-            <p>The AFDI is a volunteer-led project that documents native fungi across Australia by collecting specimens and sequencing their DNA. Click the link to find out how you can contribute by becoming a collector or making a donation.</p>
+            <p id="afdi-preview" class="resource-preview">AFDI is a volunteer-led project that documents native fungi through large batch DNA sequencing.<span id="afdi-rest"> Click the link to find out how you can contribute by becoming a collector or making a donation.</span> <button type="button" class="resource-toggle" aria-expanded="false" aria-controls="afdi-rest" data-resource="AFDI" hidden>Read more</button></p>
             <a href="https://ausfungi.org/" aria-label="Visit the Australian Fungal Diversity Initiative"
                style="display: flex; align-items: center; justify-content: center;
                       background: #a6b98d; border-radius: 10px; padding: 6px 18px; margin-bottom: 5px;">
@@ -997,7 +1033,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <p>Learn how to search for wild mushrooms, including prized edible species (please note collection of fungi is not allowed on the tour). Receive tips for photography and participate in a Q&amp;A session where you can access local knowledge and get answers to all of your mushroom-related questions!</p>
 
             <p>Each participant receives a copy of our handbook, <em>An Introduction to Mushroom Identification</em>.</p>
-            <img class="booklet-image" src="tour-booklet.jpeg" width="810" height="1080"
+            <img class="booklet-image" src="D9A57A72-CB86-465D-9700-B08EBE0E7BC5.jpeg" width="632" height="790"
                  alt="An Introduction to Mushroom Identification handbook beside a table of fungi" loading="lazy">
 
             <ul class="mushroom-bullet-list">
@@ -1255,6 +1291,26 @@ syncHoverMode();
             document.getElementById('field-notes-learn-more').addEventListener('click', () => about.showModal());
             about.addEventListener('click', event => {
                 if (event.target === about) about.close();
+            });
+        })();
+    </script>
+    <script>
+        (() => {
+            document.querySelectorAll('.resource-toggle').forEach(button => {
+                const rest = document.getElementById(button.getAttribute('aria-controls'));
+                const extra = button.closest('.section').querySelector('.field-notes-learn-more');
+                function setExpanded(expanded) {
+                    rest.hidden = !expanded;
+                    if (extra) extra.hidden = !expanded;
+                    button.textContent = expanded ? 'Read less' : 'Read more';
+                    button.setAttribute('aria-expanded', String(expanded));
+                    button.setAttribute('aria-label', button.textContent + ' about ' + button.dataset.resource);
+                }
+                setExpanded(false);
+                button.hidden = false;
+                button.addEventListener('click', () => {
+                    setExpanded(button.getAttribute('aria-expanded') !== 'true');
+                });
             });
         })();
     </script>

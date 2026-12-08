@@ -7,8 +7,8 @@
     <link rel="icon" type="image/png" href="SIX_6F1E7334-7A22-45DE-9A6D-589FB047C943.png">
     <style>
         :root {
-            --accent: #d89b3c;
-            --accent-dark: #b7791f;
+            --accent: #a6b98d;
+            --accent-dark: #4d6840;
             --text-dark: #222;
             --text-light: #f5f5f5;
             --panel: rgba(255, 255, 255, 0.92);
@@ -195,6 +195,16 @@
             max-width: 300px;
             width: 100%;
             height: auto;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+        }
+
+        #tour-info .booklet-image {
+            display: block;
+            width: 100%;
+            max-width: 180px;
+            height: auto;
+            margin: 18px 0 10px;
             border-radius: 10px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
         }
@@ -552,7 +562,7 @@
 .museum-panel {background:#fbf7ef}
 .museum-panel .wrap {grid-template-columns:repeat(2,minmax(0,1fr));max-width:840px}
 .museum-panel a {background:#e0e2ce}
-.museum-panel a:hover {background:#e7b239}
+.museum-panel a:hover {background:var(--accent)}
 .museum-mast :focus-visible {outline:2px solid #51416e;outline-offset:3px}
 @media(max-width:990px) {
  :root {--mast-height:67px}
@@ -668,29 +678,52 @@
 }
 </style>
 <style>
-    /* Keep the two existing resource panels in one row, including on phones. */
-    .resource-pair {
-        width:min(1100px,92%);margin:18px auto;
-        display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
+    #field-notes .field-notes-learn-more {
+        margin: 0 auto 12px;
+        padding: 5px 12px;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--accent-dark);
+        font: inherit;
+        font-weight: 700;
+        text-decoration: underline;
+        cursor: pointer;
     }
-    .resource-pair > .section {
-        width:auto;min-width:0;margin:0;
+    #field-notes .field-notes-learn-more:focus-visible {
+        outline: 2px solid var(--accent-dark);
+        outline-offset: 2px;
     }
-    .resource-pair .text-column {
-        height:100%;display:flex;flex-direction:column;
+    #field-notes-modal {
+        width: min(92vw, 760px);
+        max-height: 86vh;
+        max-height: 86dvh;
+        margin: auto;
+        padding: 0;
+        border: 0;
+        border-radius: 12px;
+        background: #fff;
+        color: var(--text-dark);
+        box-shadow: var(--shadow);
     }
-    .resource-pair .text-column p {overflow-wrap:break-word}
-    .resource-pair .text-column > a {margin-top:auto;min-height:100px}
-    @media(max-width:768px) {
-        .resource-pair {width:94%;gap:12px}
+    #field-notes-modal::backdrop { background: rgb(0 0 0 / 75%); }
+    body:has(#field-notes-modal[open]) { overflow: hidden; }
+    .field-notes-modal-body { position: relative; padding: 22px clamp(16px, 4vw, 30px); }
+    .field-notes-modal-body h2 {
+        margin: 0 36px 14px 0;
+        color: var(--accent-dark);
     }
-    @media(max-width:520px) {
-        .resource-pair {gap:10px}
-        .resource-pair > .section {padding:12px}
-        .resource-pair .text-column > a {
-            padding-inline:8px!important;min-height:78px;
-        }
-        .resource-pair .text-column > a > img {max-height:66px;object-fit:contain}
+    .field-notes-modal-body p:last-child { margin-bottom: 0; }
+    .field-notes-modal-body .close {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        right: 8px;
+        top: 8px;
+        border: 0;
+        border-radius: 6px;
+        background: #fff;
     }
 </style>
 <style>
@@ -724,6 +757,143 @@
         }
     }
 </style>
+<style>
+    .booking-hero-button > .booking-label {display:block;width:112px;height:auto;pointer-events:none}
+    @media(max-width:600px) {.booking-hero-button > .booking-label {width:88px}}
+</style>
+<!-- League Spartan font licence:
+Copyright 2020 The League Spartan Project Authors (https://github.com/theleagueof/league-spartan)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+<style>
+    @font-face {
+        font-family: "League Spartan";
+        src: url("data:font/ttf;base64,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AGMAdAAgAEEAdQB0AGgAbwByAHMAIAAoAGgAdAB0AHAAcwA6AC8ALwBnAGkAdABoAHUAYgAuAGMAbwBtAC8AdABoAGUAbABlAGEAZwB1AGUAbwBmAC8AbABlAGEAZwB1AGUALQBzAHAAYQByAHQAYQBuACkATABlAGEAZwB1AGUAIABTAHAAYQByAHQAYQBuACAAVABoAGkAbgBSAGUAZwB1AGwAYQByADIALgAwADAAMgA7AE4ATwBOAEUAOwBMAGUAYQBnAHUAZQBTAHAAYQByAHQAYQBuAC0AVABoAGkAbgBWAGUAcgBzAGkAbwBuACAAMgAuADAAMAAyAEwAZQBhAGcAdQBlAFMAcABhAHIAdABhAG4ALQBUAGgAaQBuAEwAZQBhAGcAdQBlACAAUwBwAGEAcgB0AGEAbgAgAGkAcwAgAGEAIAB0AHIAYQBkAGUAbQBhAHIAawAgAG8AZgAgAFQAaABlACAATABlAGEAZwB1AGUAIABvAGYAIABNAG8AdgBlAGEAYgBsAGUAIABUAHkAcABlAC4AVABoAGUAIABMAGUAYQBnAHUAZQAgAG8AZgAgAE0AbwB2AGUAYQBiAGwAZQAgAFQAeQBwAGUAaAB0AHQAcABzADoALwAvAHcAdwB3AC4AdABoAGUAbABlAGEAZwB1AGUAbwBmAG0AbwB2AGUAYQBiAGwAZQB0AHkAcABlAC4AYwBvAG0AVABoAGkAcwAgAEYAbwBuAHQAIABTAG8AZgB0AHcAYQByAGUAIABpAHMAIABsAGkAYwBlAG4AcwBlAGQAIAB1AG4AZABlAHIAIAB0AGgAZQAgAFMASQBMACAATwBwAGUAbgAgAEYAbwBuAHQAIABMAGkAYwBlAG4AcwBlACwAIABWAGUAcgBzAGkAbwBuACAAMQAuADEALgAgAFQAaABpAHMAIABsAGkAYwBlAG4AcwBlACAAaQBzACAAYQB2AGEAaQBsAGEAYgBsAGUAIAB3AGkAdABoACAAYQAgAEYAQQBRACAAYQB0ADoAIABoAHQAdABwAHMAOgAvAC8AcwBjAHIAaQBwAHQAcwAuAHMAaQBsAC4AbwByAGcALwBPAEYATABoAHQAdABwAHMAOgAvAC8AcwBjAHIAaQBwAHQAcwAuAHMAaQBsAC4AbwByAGcALwBPAEYATABMAGUAYQBnAHUAZQAgAFMAcABhAHIAdABhAG4AVABoAGkAbgBMAGUAYQBnAHUAZQBTAHAAYQByAHQAYQBuAFcAZQBpAGcAaAB0AEIAbABhAGMAawAAAAMAAAAAAAD/nAAyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAB//8ADwABAAAADAAAAAAAAAACAAEAAQASAAEAAAABAAAACgAkADIAAkRGTFQADmxhdG4ADgAEAAAAAP//AAEAAAABa2VybgAIAAAAAQAAAAEABAACAAgAAgAKAG4AAQAaAAQAAAAIAC4ANABCAFgASABOAFgAXgABAAgAAQACAAYACAAJAAoADQARAAEAEP+AAAMAAf/wABAAAAAS/9AAAQAB/7gAAQAQ/30AAgABAAAAEAAAAAEAEP/wAAEAEAAAAAIAwAAEAAAA3gEIAAsACAAAAAAAAAAA/8D/zQAAAAAAAAAAAAAAAP/IAAAAAAAAAAAAAAAAAAD/4AAAAAAAAAAA/+D/4AAAAAD/rQAA/1AAAP/NAAD/cP9zABYAAAAwAAD/sAAAAAAAAP+AAAD/cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/QAAAAAAAAAAAAAAAAAAA/3D/agAAAAAAAAAA/6AAAAAA/6D/0AAA/3AAAP+gAAD/cP9wACD/swAAAAEADQABAAMABAAFAAYABwAJAAwADQAOABAAEQASAAEAAQASAAUAAAAGAAAAAgAHAAAAAAADAAAAAAAAAAgACQAAAAQAAQAKAAEAAQAVAAQAAAABAAAAAAAAAAEAAAAAAAAAAAABAAAAAAAGAAUAAgAHAAAAAAADAAEAAAAKACYAKAACREZMVAAObGF0bgAYAAQAAAAA//8AAAAAAAAAAAAAAAAAAQABAAgAAQAAABQAAQAAABwAAndnaHQBAAAAAAIAAQAAAAABCQOEAAAAAA==") format("truetype");
+        font-style: normal;
+        font-weight: 900;
+        font-display: swap;
+    }
+    .title,
+    .terms-modal-content h2,
+    .terms-modal-content h3,
+    #field-notes-modal-title {
+        font-family: "League Spartan", Arial, sans-serif;
+        font-weight: 900;
+        text-transform: uppercase;
+        line-height: 1.15;
+        text-wrap: balance;
+    }
+    .title { font-size: clamp(1.25rem, 5.4vw, 1.9rem); }
+</style>
+<style>
+    .section,
+    .ticket-section,
+    .terms-modal-content,
+    .field-notes-modal-body {
+        font-family: "Source Sans 3", Arial, sans-serif;
+    }
+</style>
+<style>
+    .section p,
+    .section .mushroom-bullet-list,
+    .ticket-section p,
+    .terms-modal-content p,
+    .field-notes-modal-body p {
+        font-size: 1.0625rem;
+        line-height: 1.7;
+    }
+</style>
 </head>
 <body id="top">
     <div class="mast-space" aria-hidden="true"></div>
@@ -744,17 +914,14 @@
       <details><summary>Tours</summary><div class="museum-panel"><div class="wrap">
         <a href="#tour-info">Tour Information <span aria-hidden="true">→</span></a><a href="#sessions">Upcoming Sessions <span aria-hidden="true">→</span></a>
       </div></div></details>
-      <a class="museum-direct" href="https://www.hinterlandfungi.com/fieldnotes">Field Notes</a>
       <a class="museum-direct" href="#bio">Bio</a>
+      <a class="museum-direct" href="https://www.hinterlandfungi.com/fieldnotes">Field Notes App</a>
       <div class="social-container menu-social-row" role="group" aria-label="Social media">
         <a href="https://www.instagram.com/hinterlandfungi" target="_blank">
             <img src="928CE2E6-3CD2-4E3F-BCA3-C2ED80356E68.png" alt="Instagram">
         </a>
         <a href="https://www.facebook.com/hinterlandfungi" target="_blank">
             <img src="49E779AA-3C3F-44D9-9759-A6B8F67884BD.png" alt="Facebook">
-        </a>
-        <a href="https://www.tiktok.com/@hinterlandfungi" target="_blank">
-            <img src="20405ADF-DFE6-40AF-B9F4-4A301FC272F0.png" alt="TikTok">
         </a>
           </div>
     </nav>
@@ -768,22 +935,20 @@
         <a href="https://www.facebook.com/hinterlandfungi" target="_blank">
             <img src="49E779AA-3C3F-44D9-9759-A6B8F67884BD.png" alt="Facebook">
         </a>
-        <a href="https://www.tiktok.com/@hinterlandfungi" target="_blank">
-            <img src="20405ADF-DFE6-40AF-B9F4-4A301FC272F0.png" alt="TikTok">
-        </a>
     </div>
 
     <figure class="chanterelle-hero">
         <img src="304E233C-8E6E-4F4C-9C77-E32C6EC333D2.jpeg" alt="Smooth chanterelles growing on the forest floor" fetchpriority="high">
-        <a class="booking-hero-button" href="https://www.trybooking.com/search-events?q=Hinterland+Fungi">Book now</a>
+        <a class="booking-hero-button" href="https://www.trybooking.com/au/event/eventlist/hinterlandfungi" aria-label="Book now"><svg class="booking-label" xmlns="http://www.w3.org/2000/svg" viewBox="68 -1354 10567 1388" aria-hidden="true" focusable="false"><g fill="#fff"><path transform="translate(0 0) scale(1 -1)" d="M78 1320H590Q706 1320 804.0 1287.5Q902 1255 961.5 1183.5Q1021 1112 1021 994Q1021 919 993.5 860.5Q966 802 917.5 764.0Q869 726 806 710Q864 702 912.0 678.5Q960 655 995.5 615.0Q1031 575 1050.5 516.0Q1070 457 1070 378Q1070 265 1016.5 180.0Q963 95 864.5 47.5Q766 0 629 0H78ZM466 306H520Q563 306 594.5 315.5Q626 325 643.5 349.5Q661 374 661 418Q661 484 623.0 504.5Q585 525 520 525H466ZM466 824H518Q555 824 581.5 832.5Q608 841 622.5 863.0Q637 885 637 923Q637 981 605.5 997.5Q574 1014 518 1014H466Z"/><path transform="translate(1163 0) scale(1 -1)" d="M442 661Q442 572 478.0 498.5Q514 425 579.0 381.5Q644 338 731 338Q819 338 884.0 381.5Q949 425 985.0 498.5Q1021 572 1021 661Q1021 750 985.0 823.0Q949 896 884.0 940.0Q819 984 731 984Q644 984 579.0 940.0Q514 896 478.0 823.0Q442 750 442 661ZM38 661Q38 805 90.5 929.5Q143 1054 237.0 1147.0Q331 1240 457.5 1292.0Q584 1344 731 1344Q881 1344 1007.5 1292.0Q1134 1240 1227.5 1147.0Q1321 1054 1372.5 929.5Q1424 805 1424 661Q1424 516 1374.0 391.5Q1324 267 1231.5 173.5Q1139 80 1012.0 28.0Q885 -24 731 -24Q573 -24 445.5 28.0Q318 80 227.0 173.5Q136 267 87.0 391.5Q38 516 38 661Z"/><path transform="translate(2684 0) scale(1 -1)" d="M442 661Q442 572 478.0 498.5Q514 425 579.0 381.5Q644 338 731 338Q819 338 884.0 381.5Q949 425 985.0 498.5Q1021 572 1021 661Q1021 750 985.0 823.0Q949 896 884.0 940.0Q819 984 731 984Q644 984 579.0 940.0Q514 896 478.0 823.0Q442 750 442 661ZM38 661Q38 805 90.5 929.5Q143 1054 237.0 1147.0Q331 1240 457.5 1292.0Q584 1344 731 1344Q881 1344 1007.5 1292.0Q1134 1240 1227.5 1147.0Q1321 1054 1372.5 929.5Q1424 805 1424 661Q1424 516 1374.0 391.5Q1324 267 1231.5 173.5Q1139 80 1012.0 28.0Q885 -24 731 -24Q573 -24 445.5 28.0Q318 80 227.0 173.5Q136 267 87.0 391.5Q38 516 38 661Z"/><path transform="translate(4205 0) scale(1 -1)" d="M749 693 1224 0H763L416 555V0H29V1320H416V824L730 1320H1165Z"/><path transform="translate(5717 0) scale(1 -1)" d="M422 968 451 963V0H64V1320H587L1018 360L989 354V1320H1376V0H850Z"/><path transform="translate(7234 0) scale(1 -1)" d="M442 661Q442 572 478.0 498.5Q514 425 579.0 381.5Q644 338 731 338Q819 338 884.0 381.5Q949 425 985.0 498.5Q1021 572 1021 661Q1021 750 985.0 823.0Q949 896 884.0 940.0Q819 984 731 984Q644 984 579.0 940.0Q514 896 478.0 823.0Q442 750 442 661ZM38 661Q38 805 90.5 929.5Q143 1054 237.0 1147.0Q331 1240 457.5 1292.0Q584 1344 731 1344Q881 1344 1007.5 1292.0Q1134 1240 1227.5 1147.0Q1321 1054 1372.5 929.5Q1424 805 1424 661Q1424 516 1374.0 391.5Q1324 267 1231.5 173.5Q1139 80 1012.0 28.0Q885 -24 731 -24Q573 -24 445.5 28.0Q318 80 227.0 173.5Q136 267 87.0 391.5Q38 516 38 661Z"/><path transform="translate(8755 0) scale(1 -1)" d="M1550 0H1091L907 782H974L789 0H328L10 1320H456L586 512H581L803 1320H1077L1299 512H1294L1424 1320H1870Z"/></g></svg></a>
     </figure>
 
 
-    <div class="resource-pair">
     <!-- Fungi Field Notes -->
     <div id="field-notes" class="section">
         <div class="text-column" style="max-width: 760px; text-align: center;">
             <p>Level up your observations! Fungi Field Notes is a web app that guides you step by step through describing the fungi you find. Copy your descriptions into iNaturalist, or save the app to your phone’s home screen to use it offline.</p>
+            <button id="field-notes-learn-more" class="field-notes-learn-more" type="button"
+                    aria-haspopup="dialog" aria-controls="field-notes-modal">Learn more</button>
             <a href="https://www.hinterlandfungi.com/fieldnotes"
                style="display: flex; align-items: center; justify-content: center;
                       background: #a6b98d; border-radius: 10px; padding: 6px 18px; margin-bottom: 5px;">
@@ -806,23 +971,21 @@
             </a>
         </div>
     </div>
-    </div>
 
     <div id="sessions" class="ticket-section">
         <img src="89866CEA-6621-472C-AFCE-A3B182112572.jpeg" alt="Upcoming Sessions" class="circle-image">
         <h2 class="title">Upcoming Sessions</h2>
 
         <div class="text-column">
-            <p style="margin-top: 10px;"><strong>(Click to buy tickets)</strong></p>
             <p>Adult $60 | Child $30 | Family $150</p>
         </div>
 
         <div class="ticket-buttons">
-            <a href="https://www.trybooking.com/DKJMA" class="ticket-button">N/A</a>
+            <a href="https://www.trybooking.com/au/event/eventlist/hinterlandfungi" class="ticket-button">View tour dates</a>
         </div>
 
         <div class="poster">
-            <img src="HF%20Flyer%20Wall.png" alt="Tour Poster">
+            <img src="3CD0EFEC-3151-4463-A937-4E6637DC9F6C.jpeg" alt="Tour Poster">
         </div>
     </div>
 
@@ -832,6 +995,10 @@
         <div class="text-column">
             <p>Explore stunning biodiversity across a range of ecosystems in the Gold Coast Hinterland. Our tours run for approximately 2.5 hours, and in that time, you will learn about the ecology of fungi, how to identify a variety of species in the field, and how to be a citizen scientist contributing to our understanding of Australian taxonomy.</p>
             <p>Learn how to search for wild mushrooms, including prized edible species (please note collection of fungi is not allowed on the tour). Receive tips for photography and participate in a Q&amp;A session where you can access local knowledge and get answers to all of your mushroom-related questions!</p>
+
+            <p>Each participant receives a copy of our handbook, <em>An Introduction to Mushroom Identification</em>.</p>
+            <img class="booklet-image" src="tour-booklet.jpeg" width="810" height="1080"
+                 alt="An Introduction to Mushroom Identification handbook beside a table of fungi" loading="lazy">
 
             <ul class="mushroom-bullet-list">
                 <li><img src="7D676795-0A60-4C01-B963-E78625760AB4.png" alt="Bullet"> Private foraging tours available upon request</li>
@@ -860,10 +1027,6 @@
         <div class="photo-grid-landscape">
             <img src="DB149263-EC2F-411E-83E0-84406C10227B.jpeg" alt="Tour Photo 10" class="grid-landscape" onclick="showModal('DB149263-EC2F-411E-83E0-84406C10227B.jpeg', 'Mucilaginous purple webcaps (Cortinarius sp.)')">
         </div>
-
-        <div class="photo-grid-landscape">
-            <img src="304E233C-8E6E-4F4C-9C77-E32C6EC333D2.jpeg" alt="Tour Photo 3" class="grid-image" onclick="showModal('304E233C-8E6E-4F4C-9C77-E32C6EC333D2.jpeg', 'Smooth chanterelles (Cantharellus sp.)')">
-        </div>
     </div>
 
     <div id="bio" class="section">
@@ -873,7 +1036,7 @@
             <p>Thomas Zdravko is a fungi expert and educator based in the Gold Coast Hinterland. Passionate about building public awareness of fungi and their important role in the ecosystem, Thomas specialises in the identification and taxonomy of native Australian fungi, as well as foraging for edible species.</p>
             <p>
                 Thomas is the founder and an administrator of
-                <a href="https://www.facebook.com/share/g/1519rnQskf/?mibextid=K35XfP" target="_blank" style="color: #d89b3c; text-decoration: none;">Australia &amp; New Zealand Fungus Identification</a> -
+                <a href="https://www.facebook.com/share/g/1519rnQskf/?mibextid=K35XfP" target="_blank" style="color: var(--accent-dark); text-decoration: underline;">Australia &amp; New Zealand Fungus Identification</a> -
                 the largest fungi identification Facebook group in Australia, with over 60,000 members.
             </p>
         </div>
@@ -893,9 +1056,6 @@
             </a>
             <a href="https://www.facebook.com/hinterlandfungi" target="_blank">
                 <img src="49E779AA-3C3F-44D9-9759-A6B8F67884BD.png" alt="Facebook">
-            </a>
-            <a href="https://www.tiktok.com/@hinterlandfungi" target="_blank">
-                <img src="20405ADF-DFE6-40AF-B9F4-4A301FC272F0.png" alt="TikTok">
             </a>
         </div>
         <div class="logo-container">
@@ -1075,5 +1235,28 @@ document.addEventListener('keydown',e => {
 hoverDesktop.addEventListener('change',syncHoverMode);
 syncHoverMode();
 </script>
+    <dialog id="field-notes-modal" aria-labelledby="field-notes-modal-title">
+        <div class="field-notes-modal-body">
+            <form method="dialog">
+                <button type="submit" class="close" aria-label="Close" autofocus>&times;</button>
+            </form>
+            <h2 id="field-notes-modal-title">About Fungi Field Notes</h2>
+            <p>Fungi Field Notes is designed to help beginners, seasoned field researchers, and everyone in between by replacing paper observation sheets with a convenient digital observation tool. It guides users step by step through the process of documenting the macro characteristics and supporting information needed for a proper scientific description, then automatically generates either a detailed list description or a polished written description that can be saved to a foray log or exported to iNaturalist.</p>
+            <p>Because the information is recorded in a clear, structured way, it is far easier to compare against fungal keys and reference material than rough handwritten notes or photo-only observations. It is useful for mycological societies and forays, as an educational tool, or simply for the fungi nerd who wants to level up their observation skills. Because so many fungi remain undocumented or poorly documented, this kind of structured field data can be extremely valuable.</p>
+            <p>You can also save Fungi Field Notes to your phone like an app for quick access in the field.</p>
+            <p><strong>On iPhone or iPad:</strong> open it in Safari, tap the Share button, then choose Add to Home Screen.<br><strong>On Android:</strong> open it in Chrome, tap the menu, then choose Add to Home screen or Install app.</p>
+            <p>Fungi Field Notes is currently in beta testing, and we are keen for community feedback. If you notice bugs, missing features, awkward wording, or have ideas for improvement, we would love to hear from you.</p>
+        </div>
+    </dialog>
+
+    <script>
+        (() => {
+            const about = document.getElementById('field-notes-modal');
+            document.getElementById('field-notes-learn-more').addEventListener('click', () => about.showModal());
+            about.addEventListener('click', event => {
+                if (event.target === about) about.close();
+            });
+        })();
+    </script>
 </body>
 </html>

@@ -1005,7 +1005,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     @media (max-width: 990px) {
         .mobile-slideshow {
             display:block; height:clamp(240px,72vw,460px);
-            isolation:isolate; touch-action:pan-y pinch-zoom;
+            isolation:isolate; touch-action:pan-y; touch-action:pan-y pinch-zoom;
         }
         .mobile-slideshow .mobile-slide {
             position:absolute; inset:0; display:block; width:100%; height:100%;
@@ -1051,7 +1051,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .mobile-slide-toggle:not([hidden]) {
             position:absolute;inset:0;z-index:2;width:100%;height:100%;
             display:block;border:0;border-radius:0;background:transparent;
-            box-shadow:none;touch-action:pan-y pinch-zoom;
+            box-shadow:none;touch-action:pan-y; touch-action:pan-y pinch-zoom;
         }
         .mobile-slide-toggle:focus-visible {outline:2px solid white;outline-offset:-4px}
     }
@@ -1075,6 +1075,71 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .mobile-slideshow .booking-hero-button > .booking-label {
             width: 88px;
         }
+    }
+</style>
+<style>
+    /* A compact photo window on desktop, rather than a full-width hero. */
+    @media (min-width: 991px) {
+        .mobile-slideshow {
+            display: block;
+            width: min(560px, 90%);
+            height: auto;
+            aspect-ratio: 16 / 9;
+            margin: 20px auto 18px;
+            border-radius: 10px;
+            isolation: isolate;
+            box-shadow: var(--shadow);
+        }
+        .mobile-slideshow .mobile-slide {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            object-fit: cover;
+            pointer-events: none;
+        }
+        .mobile-slideshow .mobile-slide.is-current { opacity: 1; z-index: 1; }
+        .mobile-slideshow .booking-hero-button { display: none; }
+        .mobile-slide-toggle:not([hidden]) {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+        .mobile-slide-toggle:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+    }
+</style>
+<style>
+    /* Tour photos: full rows for landscapes, matching portrait thumbnails. */
+    @media (max-width: 990px) {
+        .orientation-gallery .orientation-grid[data-orientation="landscape"] {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .orientation-gallery .orientation-grid[data-orientation="portrait"] {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .orientation-gallery .orientation-tile {
+            align-self: start;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+        }
+        .orientation-gallery [data-orientation="landscape"] .orientation-tile {
+            aspect-ratio: 16 / 10;
+        }
+        .orientation-gallery .orientation-tile picture,
+        .orientation-gallery .orientation-tile img {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        .orientation-gallery .orientation-tile img { object-fit: cover; }
     }
 </style>
 </head>
@@ -1123,6 +1188,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     <section class="chanterelle-hero mobile-slideshow" aria-label="Hinterland fungi photos">
         <picture class="mobile-slide is-current">
+            <source media="(min-width: 991px)" srcset="304E233C-8E6E-4F4C-9C77-E32C6EC333D2.jpeg">
             <source media="(max-width: 990px)" srcset="304E233C-8E6E-4F4C-9C77-E32C6EC333D2.jpeg">
             <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Smooth chanterelles growing on the forest floor" fetchpriority="high">
         </picture>
@@ -1150,20 +1216,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const gallery = document.querySelector('.mobile-slideshow');
     const frames = [...gallery.querySelectorAll('.mobile-slide')];
     const toggle = gallery.querySelector('.mobile-slide-toggle');
-    const mobile = matchMedia('(max-width: 990px)');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let current = 0, playing = !reduced.matches, timer, touch, busy = false;
-    let inView = true, ignoreTapUntil = 0;
+    let inView = true, ignoreTapUntil = 0, queuedSwipe = 0;
     function stopTimer() { clearTimeout(timer); }
     function schedule() {
         stopTimer();
-        if (mobile.matches && playing && !document.hidden && !touch && inView && !busy)
+        if (playing && !document.hidden && !touch && inView && !busy)
             timer = setTimeout(() => advance(1), 6500);
+    }
+    function prime(i) {
+        const node = frames[i];
+        if (node && node.dataset.src && !node.hasAttribute('src')) node.src = node.dataset.src;
     }
     function ready(i) {
         const node = frames[i];
         if (!node.dataset.src) return Promise.resolve(true);
-        if (!node.getAttribute('src')) node.src = node.dataset.src;
+        prime(i);
         if (node.complete) return Promise.resolve(node.naturalWidth > 0);
         return new Promise(resolve => {
             const done = ok => {
@@ -1205,17 +1274,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
         current = next;
     }
-    async function advance(dir) {
-        if (!mobile.matches || busy) return;
+    async function advance(dir, manual = false) {
+        if (busy) {
+            if (manual) queuedSwipe = dir;
+            return;
+        }
         busy = true; stopTimer();
         try {
             for (let step=1; step<frames.length; step++) {
                 const next=(current+dir*step+frames.length)%frames.length;
-                if (!await ready(next) || !mobile.matches) continue;
+                if (!await ready(next)) continue;
                 await swap(next,dir);
                 break;
             }
-        } finally { busy=false; schedule(); }
+        } finally {
+            busy = false;
+            const pending = queuedSwipe;
+            queuedSwipe = 0;
+            if (pending) void advance(pending, true);
+            else {
+                if (inView) prime((current + 1) % frames.length);
+                schedule();
+            }
+        }
     }
     function updateToggle() {
         toggle.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow');
@@ -1226,28 +1307,65 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     });
     toggle.addEventListener('keydown', e => {
         if (e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return;
-        e.preventDefault(); advance(e.key==='ArrowRight'?1:-1);
+        e.preventDefault(); advance(e.key==='ArrowRight'?1:-1, true);
     });
+    function resetTouch() {
+        touch = null;
+        schedule();
+    }
+    function gesturePoint(list) {
+        return Array.from(list).find(point => point.identifier === touch.id);
+    }
+    function classify(point) {
+        const dx = point.clientX - touch.x, dy = point.clientY - touch.y;
+        const x = Math.abs(dx), y = Math.abs(dy);
+        if (!touch.axis && Math.max(x,y) >= 8) {
+            if (x > 1.2 * y) touch.axis = 'x';
+            else if (y > 1.1 * x) touch.axis = 'y';
+        }
+        return dx;
+    }
     gallery.addEventListener('touchstart', e => {
-        if (e.touches.length!==1||e.target.closest('a')) return;
-        touch=[e.touches[0].clientX,e.touches[0].clientY]; stopTimer();
+        if (e.touches.length !== 1) {
+            if (touch) resetTouch();
+            return;
+        }
+        if (e.target.closest('a')) return;
+        const point = e.touches[0];
+        touch = {id: point.identifier, x: point.clientX, y: point.clientY, axis: null};
+        stopTimer();
     }, {passive:true});
-    gallery.addEventListener('touchend',e => {
+    gallery.addEventListener('touchmove', e => {
         if (!touch) return;
-        const start=touch; touch=null;
-        const point=e.changedTouches[0], dx=point.clientX-start[0], dy=point.clientY-start[1];
-        if (Math.hypot(dx,dy)>20) ignoreTapUntil=Date.now()+350;
-        if (Math.abs(dx)>40&&Math.abs(dx)>1.35*Math.abs(dy)) advance(dx<0?1:-1);
-        else schedule();
-    }, {passive:true});
-    gallery.addEventListener('touchcancel',() => {touch=null; schedule();},{passive:true});
+        if (e.touches.length !== 1) { resetTouch(); return; }
+        const point = gesturePoint(e.touches);
+        if (!point) return;
+        classify(point);
+        // Claim only lateral gestures; leave normal scrolling and pinching alone.
+        if (touch.axis === 'x' && e.cancelable) e.preventDefault();
+    }, {passive:false});
+    gallery.addEventListener('touchend', e => {
+        if (!touch) return;
+        const point = gesturePoint(e.changedTouches);
+        if (!point) return;
+        const dx = classify(point), axis = touch.axis;
+        touch = null;
+        if (axis) ignoreTapUntil = Date.now() + 350;
+        if (axis === 'x' && Math.abs(dx) >= 26) {
+            if (e.cancelable) e.preventDefault();
+            void advance(dx < 0 ? 1 : -1, true);
+        } else schedule();
+    }, {passive:false});
+    gallery.addEventListener('touchcancel', resetTouch, {passive:true});
     document.addEventListener('visibilitychange',schedule);
     if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
-        inView=entry.isIntersecting; schedule();
+        inView = entry.isIntersecting;
+        if (inView) prime((current + 1) % frames.length);
+        schedule();
     },{threshold:.15}).observe(gallery);
-    mobile.addEventListener('change',() => {toggle.hidden=!mobile.matches; schedule();});
     reduced.addEventListener('change',() => {playing=!reduced.matches; updateToggle(); schedule();});
-    toggle.hidden=!mobile.matches; updateToggle(); schedule();
+    if (!('IntersectionObserver' in window)) prime(1);
+    toggle.hidden=false; updateToggle(); schedule();
 })();
     </script>
     <div class="hero-intro mobile-hero-intro"><img src="DB3CFC0D-A5EA-46DC-9925-DC4E068C8BFF.png" width="8192" height="348" alt="Explore the diversity of fungi in the Gold Coast Hinterland"></div>

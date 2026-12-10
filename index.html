@@ -974,11 +974,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
     </style>
     <style>
+        #field-notes .text-column > a,
+        #afdi .text-column > a {
+            width: 100%;
+            height: 56px;
+            margin-inline: auto;
+        }
+        #field-notes .text-column > a > img,
+        #afdi .text-column > a > img {
+            max-height: 44px;
+            object-fit: contain;
+        }
         @media (min-width: 991px) {
-            #field-notes .text-column > a {
+            #field-notes .text-column > a,
+            #afdi .text-column > a {
                 width: min(100%, 340px);
-                margin-inline: auto;
-                min-height: 48px;
+                height: 48px;
+            }
+            #field-notes .text-column > a > img,
+            #afdi .text-column > a > img {
+                max-height: 36px;
             }
             #field-notes .text-column > a > img {
                 width: min(100%, 200px) !important;
@@ -1078,12 +1093,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 </style>
 <style>
-    /* Match the white content panels on desktop without growing taller. */
+    /* Match the panel width and show each photo without cropping. */
     @media (min-width: 991px) {
         .mobile-slideshow {
             display: block;
             width: min(1100px, 92%);
-            height: 315px;
+            height: auto;
+            aspect-ratio: 4 / 3;
             margin: 20px auto 18px;
             border-radius: 10px;
             isolation: isolate;
@@ -1096,10 +1112,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             width: 100%;
             height: 100%;
             opacity: 0;
-            object-fit: cover;
             pointer-events: none;
         }
-        .mobile-slideshow img { object-position: 50% 50% !important; }
+        .mobile-slideshow img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: 50% 50% !important;
+        }
         .mobile-slideshow .mobile-slide.is-current { opacity: 1; z-index: 1; }
         .mobile-slideshow .booking-hero-button { display: none; }
         .mobile-slide-toggle:not([hidden]) {

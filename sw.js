@@ -1,4 +1,4 @@
-const CACHE_NAME = "fungi-field-notes-30"
+const CACHE_NAME = "fungi-field-notes-31"
 
 const APP_SHELL = [
   "./",

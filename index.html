@@ -1078,13 +1078,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 </style>
 <style>
-    /* A compact photo window on desktop, rather than a full-width hero. */
+    /* Match the white content panels on desktop without growing taller. */
     @media (min-width: 991px) {
         .mobile-slideshow {
             display: block;
-            width: min(560px, 90%);
-            height: auto;
-            aspect-ratio: 16 / 9;
+            width: min(1100px, 92%);
+            height: 315px;
             margin: 20px auto 18px;
             border-radius: 10px;
             isolation: isolate;
@@ -1100,6 +1099,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             object-fit: cover;
             pointer-events: none;
         }
+        .mobile-slideshow img { object-position: 50% 50% !important; }
         .mobile-slideshow .mobile-slide.is-current { opacity: 1; z-index: 1; }
         .mobile-slideshow .booking-hero-button { display: none; }
         .mobile-slide-toggle:not([hidden]) {

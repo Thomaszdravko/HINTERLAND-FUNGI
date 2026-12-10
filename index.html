@@ -899,7 +899,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         line-height: 1.8;
     }
     #field-notes p,
-    #afdi p {
+    #afdi p,
+    #sessions p.tour-season-note {
         font-size: .8125rem;
         line-height: 1.6;
     }
@@ -983,6 +984,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 width: min(100%, 200px) !important;
             }
         }
+    </style>
+    <style>
+        #sessions .tour-alerts-button { background: var(--accent-dark); color: #fff; }
+        #sessions .tour-alerts-button:hover { background: #2d4b3b; }
     </style>
 </head>
 <body id="top">
@@ -1068,11 +1073,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <h2 class="title">Upcoming Sessions</h2>
 
         <div class="text-column">
+            <p class="tour-season-note">Due to the ephemeral nature of fungi, and to ensure we see the most  variety possible, tour dates are often released with short notice. Check back during the season or sign up for email alerts.</p>
             <p>Adult $60 | Child $30 | Family $150</p>
         </div>
 
         <div class="ticket-buttons">
-            <a href="https://www.trybooking.com/au/event/eventlist/hinterlandfungi" class="ticket-button">View tour dates</a>
+            <a href="https://www.trybooking.com/au/event/eventlist/hinterlandfungi" class="ticket-button">View upcoming tour dates</a>
+            <a href="https://preview.mailerlite.io/forms/2859771/206432215947544469/share" class="ticket-button tour-alerts-button">Join mailing list</a>
         </div>
 
         <div class="poster">

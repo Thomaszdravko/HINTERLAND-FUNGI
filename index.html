@@ -989,6 +989,41 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         #sessions .tour-alerts-button { background: var(--accent-dark); color: #fff; }
         #sessions .tour-alerts-button:hover { background: #2d4b3b; }
     </style>
+<style>
+    .mobile-slideshow { display:none }
+    .desktop-hero-intro { display:none }
+    @media (min-width: 991px) {
+        :root { --desktop-tag-height:clamp(38px,4.1vw,53px); scroll-padding-top:calc(var(--mast-height) + var(--desktop-tag-height) + 14px) }
+        .mast-space { height:calc(var(--mast-height) + var(--desktop-tag-height)) }
+        .desktop-hero-intro { display:flex; height:var(--desktop-tag-height); align-items:center; justify-content:center; padding:4px 20px }
+        .desktop-hero-intro img { width:auto; height:auto; max-width:min(920px,100%); max-height:100%; object-fit:contain }
+        .mobile-hero-intro, .social-container.social-strip { display:none }
+        .has-hover-menu { scroll-padding-top:calc(var(--mast-height) + var(--desktop-tag-height) + var(--peek-height) + 12px) }
+        .has-hover-menu .mast-space { height:var(--peek-height) }
+        .has-hover-menu .hover-menu.is-revealed { height:calc(var(--mast-height) + var(--desktop-tag-height) + var(--peek-height)) }
+    }
+    @media (max-width: 990px) {
+        .mobile-slideshow {
+            display:block; height:clamp(240px,72vw,460px);
+            isolation:isolate; touch-action:pan-y pinch-zoom;
+        }
+        .mobile-slideshow .mobile-slide {
+            position:absolute; inset:0; display:block; width:100%; height:100%;
+            opacity:0; object-fit:cover; object-position:center; transition:opacity .65s ease;
+            pointer-events:none;
+        }
+        .mobile-slideshow .mobile-slide.is-current { opacity:1; z-index:1 }
+        .mobile-slideshow .booking-hero-button { z-index:3 }
+        .mobile-slide-toggle:not([hidden]) {
+            position:absolute; left:4%; bottom:clamp(18px,4vw,48px); z-index:3;
+            display:grid; place-items:center; width:44px; height:44px;
+            border:1px solid #fff; border-radius:50%; background:#000b; color:white;
+            font:700 18px/1 Arial,sans-serif; cursor:pointer;
+        }
+        .mobile-slide-toggle:focus-visible { outline:2px solid white; outline-offset:3px }
+    }
+    @media (prefers-reduced-motion: reduce) { .mobile-slideshow .mobile-slide { transition:none } }
+</style>
 </head>
 <body id="top">
     <div class="mast-space" aria-hidden="true"></div>
@@ -1021,6 +1056,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </div>
     </nav>
   </div>
+<div class="hero-intro desktop-hero-intro"><img src="DB3CFC0D-A5EA-46DC-9925-DC4E068C8BFF.png" width="8192" height="348" alt="Explore the diversity of fungi in the Gold Coast Hinterland"></div>
 </header>
     </div>
     <div class="social-container social-strip" role="group" aria-label="Social media">
@@ -1032,11 +1068,100 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </a>
     </div>
 
-    <figure class="chanterelle-hero">
-        <img src="304E233C-8E6E-4F4C-9C77-E32C6EC333D2.jpeg" alt="Smooth chanterelles growing on the forest floor" fetchpriority="high">
+    <section class="chanterelle-hero mobile-slideshow" aria-label="Hinterland fungi photos">
+        <picture class="mobile-slide is-current">
+            <source media="(max-width: 990px)" srcset="304E233C-8E6E-4F4C-9C77-E32C6EC333D2.jpeg">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Smooth chanterelles growing on the forest floor" fetchpriority="high">
+        </picture>
+        <img class="mobile-slide" data-src="62AFC512-9314-4ABE-80D4-B1D37F465035.jpeg" alt="Northern rhubarb boletes growing on a mossy trunk" style="object-position:45% 50%" aria-hidden="true" decoding="async">
+        <img class="mobile-slide" data-src="816103E9-CE9F-429A-B45C-71D62A76BCFB.jpeg" alt="Thomas examining two shaggy ink caps" style="object-position:51% 48%" aria-hidden="true" decoding="async">
+        <img class="mobile-slide" data-src="DB149263-EC2F-411E-83E0-84406C10227B.jpeg" alt="A camera set up to photograph purple webcaps" style="object-position:47% 48%" aria-hidden="true" decoding="async">
+        <img class="mobile-slide" data-src="Amanita egregia (Greg).JPG" alt="Amanita egregia" style="object-position:50% 50%" aria-hidden="true" decoding="async">
+        <img class="mobile-slide" data-src="Amanita muscaria (invasive).JPG" alt="Fly agaric (Amanita muscaria)" style="object-position:50% 50%" aria-hidden="true" decoding="async">
+        <img class="mobile-slide" data-src="Clavulinopsis depokensis.jpg" alt="Clavulinopsis depokensis" style="object-position:50% 50%" aria-hidden="true" decoding="async">
+        <img class="mobile-slide" data-src="Morchella australiana.JPG" alt="Australian morel (Morchella australiana)" style="object-position:50% 50%" aria-hidden="true" decoding="async">
+        <img class="mobile-slide" data-src="subs2.jpg" alt="A closer look at mushrooms in the field" style="object-position:50% 50%" aria-hidden="true" decoding="async">
+        <img class="mobile-slide" data-src="Undescribe smooth Cantharellus sp.jpeg" alt="An undescribed smooth chanterelle" style="object-position:50% 50%" aria-hidden="true" decoding="async">
+        <img class="mobile-slide" data-src="Undescribed blonde morel.JPG" alt="An undescribed blonde morel" style="object-position:50% 50%" aria-hidden="true" decoding="async">
+        <img class="mobile-slide" data-src="Undescribed pink chanterelles.JPG" alt="Undescribed pink chanterelles" style="object-position:50% 50%" aria-hidden="true" decoding="async">
+        <button type="button" class="mobile-slide-toggle" aria-label="Pause slideshow" hidden><span aria-hidden="true">Ⅱ</span></button>
         <a class="booking-hero-button" href="https://www.trybooking.com/au/event/eventlist/hinterlandfungi" aria-label="Book now"><svg class="booking-label" xmlns="http://www.w3.org/2000/svg" viewBox="68 -1354 10567 1388" aria-hidden="true" focusable="false"><g fill="#fff"><path transform="translate(0 0) scale(1 -1)" d="M78 1320H590Q706 1320 804.0 1287.5Q902 1255 961.5 1183.5Q1021 1112 1021 994Q1021 919 993.5 860.5Q966 802 917.5 764.0Q869 726 806 710Q864 702 912.0 678.5Q960 655 995.5 615.0Q1031 575 1050.5 516.0Q1070 457 1070 378Q1070 265 1016.5 180.0Q963 95 864.5 47.5Q766 0 629 0H78ZM466 306H520Q563 306 594.5 315.5Q626 325 643.5 349.5Q661 374 661 418Q661 484 623.0 504.5Q585 525 520 525H466ZM466 824H518Q555 824 581.5 832.5Q608 841 622.5 863.0Q637 885 637 923Q637 981 605.5 997.5Q574 1014 518 1014H466Z"/><path transform="translate(1163 0) scale(1 -1)" d="M442 661Q442 572 478.0 498.5Q514 425 579.0 381.5Q644 338 731 338Q819 338 884.0 381.5Q949 425 985.0 498.5Q1021 572 1021 661Q1021 750 985.0 823.0Q949 896 884.0 940.0Q819 984 731 984Q644 984 579.0 940.0Q514 896 478.0 823.0Q442 750 442 661ZM38 661Q38 805 90.5 929.5Q143 1054 237.0 1147.0Q331 1240 457.5 1292.0Q584 1344 731 1344Q881 1344 1007.5 1292.0Q1134 1240 1227.5 1147.0Q1321 1054 1372.5 929.5Q1424 805 1424 661Q1424 516 1374.0 391.5Q1324 267 1231.5 173.5Q1139 80 1012.0 28.0Q885 -24 731 -24Q573 -24 445.5 28.0Q318 80 227.0 173.5Q136 267 87.0 391.5Q38 516 38 661Z"/><path transform="translate(2684 0) scale(1 -1)" d="M442 661Q442 572 478.0 498.5Q514 425 579.0 381.5Q644 338 731 338Q819 338 884.0 381.5Q949 425 985.0 498.5Q1021 572 1021 661Q1021 750 985.0 823.0Q949 896 884.0 940.0Q819 984 731 984Q644 984 579.0 940.0Q514 896 478.0 823.0Q442 750 442 661ZM38 661Q38 805 90.5 929.5Q143 1054 237.0 1147.0Q331 1240 457.5 1292.0Q584 1344 731 1344Q881 1344 1007.5 1292.0Q1134 1240 1227.5 1147.0Q1321 1054 1372.5 929.5Q1424 805 1424 661Q1424 516 1374.0 391.5Q1324 267 1231.5 173.5Q1139 80 1012.0 28.0Q885 -24 731 -24Q573 -24 445.5 28.0Q318 80 227.0 173.5Q136 267 87.0 391.5Q38 516 38 661Z"/><path transform="translate(4205 0) scale(1 -1)" d="M749 693 1224 0H763L416 555V0H29V1320H416V824L730 1320H1165Z"/><path transform="translate(5717 0) scale(1 -1)" d="M422 968 451 963V0H64V1320H587L1018 360L989 354V1320H1376V0H850Z"/><path transform="translate(7234 0) scale(1 -1)" d="M442 661Q442 572 478.0 498.5Q514 425 579.0 381.5Q644 338 731 338Q819 338 884.0 381.5Q949 425 985.0 498.5Q1021 572 1021 661Q1021 750 985.0 823.0Q949 896 884.0 940.0Q819 984 731 984Q644 984 579.0 940.0Q514 896 478.0 823.0Q442 750 442 661ZM38 661Q38 805 90.5 929.5Q143 1054 237.0 1147.0Q331 1240 457.5 1292.0Q584 1344 731 1344Q881 1344 1007.5 1292.0Q1134 1240 1227.5 1147.0Q1321 1054 1372.5 929.5Q1424 805 1424 661Q1424 516 1374.0 391.5Q1324 267 1231.5 173.5Q1139 80 1012.0 28.0Q885 -24 731 -24Q573 -24 445.5 28.0Q318 80 227.0 173.5Q136 267 87.0 391.5Q38 516 38 661Z"/><path transform="translate(8755 0) scale(1 -1)" d="M1550 0H1091L907 782H974L789 0H328L10 1320H456L586 512H581L803 1320H1077L1299 512H1294L1424 1320H1870Z"/></g></svg></a>
-    </figure>
-    <div class="hero-intro"><img src="DB3CFC0D-A5EA-46DC-9925-DC4E068C8BFF.png" width="8192" height="348" alt="Explore the diversity of fungi in the Gold Coast Hinterland"></div>
+    </section>
+    <script>
+(() => {
+    const gallery = document.querySelector('.mobile-slideshow');
+    const frames = [...gallery.querySelectorAll('.mobile-slide')];
+    const toggle = gallery.querySelector('.mobile-slide-toggle');
+    const mobile = matchMedia('(max-width: 990px)');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0, playing = !reduced.matches, timer, touch, busy = false, inView = true;
+    function stopTimer() { clearTimeout(timer); }
+    function schedule() {
+        stopTimer();
+        if (mobile.matches && playing && !document.hidden && !touch && inView)
+            timer = setTimeout(() => advance(1), 6500);
+    }
+    function ready(i) {
+        const node = frames[i];
+        if (!node.dataset.src) return Promise.resolve(true);
+        if (!node.getAttribute('src')) node.src = node.dataset.src;
+        if (node.complete) return Promise.resolve(node.naturalWidth > 0);
+        return new Promise(resolve => {
+            const done = ok => { node.removeEventListener('load', onsuccess); node.removeEventListener('error', onerror); resolve(ok); };
+            const onsuccess = () => done(true), onerror = () => done(false);
+            node.addEventListener('load', onsuccess, {once:true});
+            node.addEventListener('error', onerror, {once:true});
+        });
+    }
+    async function advance(dir) {
+        if (!mobile.matches || busy) return;
+        busy = true; stopTimer();
+        for (let step=1; step<frames.length; step++) {
+            const next = (current + dir*step + frames.length) % frames.length;
+            if (!await ready(next) || !mobile.matches) continue;
+            frames[current].classList.remove('is-current');
+            frames[current].setAttribute('aria-hidden', 'true');
+            frames[next].classList.add('is-current');
+            frames[next].removeAttribute('aria-hidden');
+            current = next;
+            break;
+        }
+        busy = false; schedule();
+    }
+    function updateToggle() {
+        toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+        toggle.querySelector('span').textContent = playing ? 'Ⅱ' : '▶';
+    }
+    toggle.addEventListener('click', () => { playing = !playing; updateToggle(); schedule(); });
+    toggle.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault(); advance(e.key==='ArrowRight' ? 1 : -1);
+    });
+    gallery.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1 || e.target.closest('a,button')) return;
+        touch = [e.touches[0].clientX, e.touches[0].clientY]; stopTimer();
+    }, {passive:true});
+    gallery.addEventListener('touchend', e => {
+        if (!touch) return;
+        const start=touch; touch=null;
+        const point=e.changedTouches[0];
+        const dx=point.clientX-start[0], dy=point.clientY-start[1];
+        if (Math.abs(dx)>40 && Math.abs(dx)>1.35*Math.abs(dy)) advance(dx<0 ? 1 : -1);
+        else schedule();
+    }, {passive:true});
+    gallery.addEventListener('touchcancel', () => {touch=null; schedule();}, {passive:true});
+    document.addEventListener('visibilitychange', schedule);
+    if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
+        inView=entry.isIntersecting; schedule();
+    }, {threshold:0.15}).observe(gallery);
+    mobile.addEventListener('change', () => {toggle.hidden=!mobile.matches; schedule();});
+    reduced.addEventListener('change', () => {playing=!reduced.matches; updateToggle(); schedule();});
+    toggle.hidden=!mobile.matches;
+    updateToggle(); schedule();
+})();
+
+    </script>
+    <div class="hero-intro mobile-hero-intro"><img src="DB3CFC0D-A5EA-46DC-9925-DC4E068C8BFF.png" width="8192" height="348" alt="Explore the diversity of fungi in the Gold Coast Hinterland"></div>
 
 
     <!-- Fungi Field Notes -->

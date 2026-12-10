@@ -11,16 +11,25 @@
       background: #f6f7f5;
       color: #222;
       font-family: Arial, sans-serif;
-      text-align: center;
     }
     main {
       max-width: 1100px;
       margin: 0 auto;
-      padding: 32px 16px;
+      padding: clamp(8px, 2vw, 24px);
     }
-    h1 {
-      font-size: clamp(1.5rem, 4vw, 2.2rem);
+    #pages {
+      display: grid;
+      gap: clamp(8px, 2vw, 20px);
     }
+    #pages canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fff;
+      box-shadow: 0 1px 6px #0002;
+    }
+    #status, .actions { text-align: center; }
+    .actions { margin: 22px 0 8px; }
     .open-booklet {
       display: inline-block;
       padding: 12px 22px;
@@ -34,27 +43,56 @@
       outline: 2px solid #416b55;
       outline-offset: 4px;
     }
-    iframe {
-      display: none;
-      width: 100%;
-      height: 75vh;
-      margin: 24px auto 0;
-      box-sizing: border-box;
-      border: 1px solid #416b55;
-      border-radius: 8px;
-    }
-    @media (min-width: 991px) and (pointer: fine) {
-      iframe { display: block; }
-    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>An Introduction to Mushroom Identification</h1>
-    <a class="open-booklet" href="../hinterland-fungi-mushroom-identification.pdf">Open booklet (PDF)</a>
-    <iframe src="../hinterland-fungi-mushroom-identification.pdf"
-            title="Mushroom identification booklet preview"
-            loading="lazy"></iframe>
+  <main aria-label="Mushroom identification booklet">
+    <p id="status" role="status">Loading booklet…</p>
+    <div id="pages"></div>
+    <p class="actions">
+      <a class="open-booklet" href="/hinterland-fungi-mushroom-identification.pdf">
+        Open booklet (PDF)
+      </a>
+    </p>
+    <noscript><p style="text-align:center">Use the button to open the PDF directly.</p></noscript>
   </main>
+  <script type="module">
+    const status = document.getElementById('status');
+    const pages = document.getElementById('pages');
+    const pdfUrl = document.querySelector('.open-booklet').href;
+    const cdn = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.624/';
+
+    try {
+      const pdfjs = await import(cdn + 'legacy/build/pdf.mjs');
+      pdfjs.GlobalWorkerOptions.workerSrc = cdn + 'legacy/build/pdf.worker.mjs';
+      const pdf = await pdfjs.getDocument({
+        url: pdfUrl,
+        cMapUrl: cdn + 'cmaps/',
+        cMapPacked: true,
+        standardFontDataUrl: cdn + 'standard_fonts/',
+        wasmUrl: cdn + 'wasm/'
+      }).promise;
+
+      for (let n = 1; n <= pdf.numPages; n++) {
+        const page = await pdf.getPage(n);
+        const original = page.getViewport({ scale: 1 });
+        const viewport = page.getViewport({ scale: 1800 / original.width });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.ceil(viewport.width);
+        canvas.height = Math.ceil(viewport.height);
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label', 'Booklet spread ' + n + ' of ' + pdf.numPages);
+        await page.render({
+          canvasContext: canvas.getContext('2d', { alpha: false }),
+          viewport
+        }).promise;
+        pages.appendChild(canvas);
+      }
+      status.hidden = true;
+    } catch (error) {
+      status.textContent = 'The preview couldn’t load. Use the button to open the PDF.';
+      console.error(error);
+    }
+  </script>
 </body>
 </html>

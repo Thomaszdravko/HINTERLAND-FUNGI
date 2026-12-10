@@ -1006,16 +1006,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </style>
 <style>
     .mobile-slideshow { display:none }
-    .desktop-hero-intro { display:none }
+    .desktop-brand-banner { display: none; }
     @media (min-width: 991px) {
-        :root { --desktop-tag-height:clamp(38px,4.1vw,53px); scroll-padding-top:calc(var(--mast-height) + var(--desktop-tag-height) + 14px) }
-        .mast-space { height:calc(var(--mast-height) + var(--desktop-tag-height)) }
-        .desktop-hero-intro { display:flex; height:var(--desktop-tag-height); align-items:center; justify-content:center; padding:4px 20px }
-        .desktop-hero-intro img { width:auto; height:auto; max-width:min(920px,100%); max-height:100%; object-fit:contain }
-        .mobile-hero-intro, .social-container.social-strip { display:none }
-        .has-hover-menu { scroll-padding-top:calc(var(--mast-height) + var(--desktop-tag-height) + var(--peek-height) + 12px) }
-        .has-hover-menu .mast-space { height:var(--peek-height) }
-        .has-hover-menu .hover-menu.is-revealed { height:calc(var(--mast-height) + var(--desktop-tag-height) + var(--peek-height)) }
+        .mobile-hero-intro, .social-container.social-strip { display: none; }
+        .desktop-brand-banner {
+            display: block;
+            background: #000;
+            padding: clamp(22px, 3vw, 42px) 24px clamp(16px, 2vw, 28px);
+            color: #fff;
+        }
+        .desktop-brand-inner {
+            display: grid;
+            grid-template-columns: 22% minmax(0, 1fr);
+            align-items: center;
+            gap: 4.5%;
+            width: min(100%, 800px);
+            margin-inline: auto;
+        }
+        .desktop-brand-badge, .desktop-brand-wordmark {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .desktop-brand-tagline {
+            display: block;
+            width: min(100%, 900px);
+            height: auto;
+            margin: clamp(16px, 2.25vw, 30px) auto 0;
+        }
     }
     @media (max-width: 990px) {
         .mobile-slideshow {
@@ -1093,50 +1111,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 </style>
 <style>
-    /* Match the panel width and show each photo without cropping. */
-    @media (min-width: 991px) {
-        .mobile-slideshow {
-            display: block;
-            width: min(1100px, 92%);
-            height: auto;
-            aspect-ratio: 4 / 3;
-            margin: 20px auto 18px;
-            border-radius: 10px;
-            isolation: isolate;
-            box-shadow: var(--shadow);
-        }
-        .mobile-slideshow .mobile-slide {
-            position: absolute;
-            inset: 0;
-            display: block;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            pointer-events: none;
-        }
-        .mobile-slideshow img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            object-position: 50% 50% !important;
-        }
-        .mobile-slideshow .mobile-slide.is-current { opacity: 1; z-index: 1; }
-        .mobile-slideshow .booking-hero-button { display: none; }
-        .mobile-slide-toggle:not([hidden]) {
-            position: absolute;
-            inset: 0;
-            z-index: 2;
-            width: 100%;
-            height: 100%;
-            padding: 0;
-            border: 0;
-            background: transparent;
-            cursor: pointer;
-        }
-        .mobile-slide-toggle:focus-visible { outline: 2px solid white; outline-offset: -4px; }
-    }
-</style>
-<style>
     /* Tour photos: full rows for landscapes, matching portrait thumbnails. */
     @media (max-width: 990px) {
         .orientation-gallery .orientation-grid[data-orientation="landscape"] {
@@ -1194,7 +1168,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </div>
     </nav>
   </div>
-<div class="hero-intro desktop-hero-intro"><img src="DB3CFC0D-A5EA-46DC-9925-DC4E068C8BFF.png" width="8192" height="348" alt="Explore the diversity of fungi in the Gold Coast Hinterland"></div>
 </header>
     </div>
     <div class="social-container social-strip" role="group" aria-label="Social media">
@@ -1206,9 +1179,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </a>
     </div>
 
+    <section class="desktop-brand-banner" aria-label="Hinterland Fungi">
+        <div class="desktop-brand-inner">
+            <picture>
+                <source media="(min-width: 991px)" srcset="EEDE4CB2-F843-42A8-8524-F590617B25EC.png">
+                <img class="desktop-brand-badge" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1536" height="1536" alt="" decoding="async">
+            </picture>
+            <svg class="desktop-brand-wordmark" viewBox="0 0 1272 298" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <defs><image id="hf-desktop-type" href="IMG_0934.jpeg" width="3501" height="374"/></defs>
+        <g class="old-lettering">
+          <svg x="0" y="0" width="1272" height="135" viewBox="1122 45 1272 135" overflow="hidden"><use href="#hf-desktop-type"/></svg>
+          <svg x="0" y="151" width="578" height="145" viewBox="1131 193 578 145" overflow="hidden"><use href="#hf-desktop-type"/></svg>
+        </g>
+    </svg>
+        </div>
+        <img class="desktop-brand-tagline" src="DB3CFC0D-A5EA-46DC-9925-DC4E068C8BFF.png" width="8192" height="348" alt="Explore the diversity of fungi in the Gold Coast Hinterland">
+    </section>
+
     <section class="chanterelle-hero mobile-slideshow" aria-label="Hinterland fungi photos">
         <picture class="mobile-slide is-current">
-            <source media="(min-width: 991px)" srcset="304E233C-8E6E-4F4C-9C77-E32C6EC333D2.jpeg">
             <source media="(max-width: 990px)" srcset="304E233C-8E6E-4F4C-9C77-E32C6EC333D2.jpeg">
             <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Smooth chanterelles growing on the forest floor" fetchpriority="high">
         </picture>
@@ -1236,16 +1225,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const gallery = document.querySelector('.mobile-slideshow');
     const frames = [...gallery.querySelectorAll('.mobile-slide')];
     const toggle = gallery.querySelector('.mobile-slide-toggle');
+    const mobileSlides = matchMedia('(max-width: 990px)');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let current = 0, playing = !reduced.matches, timer, touch, busy = false;
     let inView = true, ignoreTapUntil = 0, queuedSwipe = 0;
     function stopTimer() { clearTimeout(timer); }
     function schedule() {
         stopTimer();
-        if (playing && !document.hidden && !touch && inView && !busy)
+        if (mobileSlides.matches && playing && !document.hidden && !touch && inView && !busy)
             timer = setTimeout(() => advance(1), 6500);
     }
     function prime(i) {
+        if (!mobileSlides.matches) return;
         const node = frames[i];
         if (node && node.dataset.src && !node.hasAttribute('src')) node.src = node.dataset.src;
     }
@@ -1295,6 +1286,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         current = next;
     }
     async function advance(dir, manual = false) {
+        if (!mobileSlides.matches) return;
         if (busy) {
             if (manual) queuedSwipe = dir;
             return;
@@ -1304,6 +1296,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             for (let step=1; step<frames.length; step++) {
                 const next=(current+dir*step+frames.length)%frames.length;
                 if (!await ready(next)) continue;
+                if (!mobileSlides.matches) break;
                 await swap(next,dir);
                 break;
             }
@@ -1384,8 +1377,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         schedule();
     },{threshold:.15}).observe(gallery);
     reduced.addEventListener('change',() => {playing=!reduced.matches; updateToggle(); schedule();});
+    mobileSlides.addEventListener('change', () => {
+        toggle.hidden = !mobileSlides.matches;
+        if (mobileSlides.matches && inView) prime((current + 1) % frames.length);
+        schedule();
+    });
     if (!('IntersectionObserver' in window)) prime(1);
-    toggle.hidden=false; updateToggle(); schedule();
+    toggle.hidden = !mobileSlides.matches; updateToggle(); schedule();
 })();
     </script>
     <div class="hero-intro mobile-hero-intro"><img src="DB3CFC0D-A5EA-46DC-9925-DC4E068C8BFF.png" width="8192" height="348" alt="Explore the diversity of fungi in the Gold Coast Hinterland"></div>
@@ -1470,7 +1468,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <button type="button" class="orientation-tile slideshow-repeat" data-photo="stinkhorn2.jpg" data-caption="Stinkhorn" aria-label="Enlarge photo: Stinkhorn"><picture><source media="(min-width: 991px)" srcset="stinkhorn2.jpg"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Stinkhorn" loading="lazy" decoding="async"></picture></button>
 <button type="button" class="orientation-tile slideshow-repeat" data-photo="Hericium novae-zealandiae.JPG" data-caption="Hericium novae-zealandiae" aria-label="Enlarge photo: Hericium novae-zealandiae"><picture><source media="(min-width: 991px)" srcset="Hericium%20novae-zealandiae.JPG"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Hericium novae-zealandiae" loading="lazy" decoding="async"></picture></button>
 <button type="button" class="orientation-tile slideshow-repeat" data-photo="Lactarius deliciosus.JPG" data-caption="Lactarius deliciosus" aria-label="Enlarge photo: Lactarius deliciosus"><picture><source media="(min-width: 991px)" srcset="Lactarius%20deliciosus.JPG"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Lactarius deliciosus" loading="lazy" decoding="async"></picture></button>
-<button type="button" class="orientation-tile slideshow-repeat" data-photo="62AFC512-9314-4ABE-80D4-B1D37F465035.jpeg" data-caption="Northern rhubarb bolete (Boletellus sp.)" aria-label="Enlarge photo: Northern rhubarb bolete (Boletellus sp.)"><picture><source media="(min-width: 991px)" srcset="62AFC512-9314-4ABE-80D4-B1D37F465035.jpeg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Northern rhubarb bolete (Boletellus sp.)" loading="lazy" decoding="async" width="4096" height="3072"></picture></button><button type="button" class="orientation-tile" data-photo="C5762FFD-D598-4279-A5E2-D7B9A4A2C438.jpeg" data-caption="Wine cap mushroom (Stropharia rugosoannulata)" aria-label="Enlarge photo: Wine cap mushroom (Stropharia rugosoannulata)"><img src="C5762FFD-D598-4279-A5E2-D7B9A4A2C438.jpeg" alt="Wine cap mushroom (Stropharia rugosoannulata)" loading="lazy" decoding="async" width="4032" height="3024"></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="DB149263-EC2F-411E-83E0-84406C10227B.jpeg" data-caption="Mucilaginous purple webcaps (Cortinarius sp.)" aria-label="Enlarge photo: Mucilaginous purple webcaps (Cortinarius sp.)"><picture><source media="(min-width: 991px)" srcset="DB149263-EC2F-411E-83E0-84406C10227B.jpeg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Mucilaginous purple webcaps (Cortinarius sp.)" loading="lazy" decoding="async" width="4032" height="3024"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="304E233C-8E6E-4F4C-9C77-E32C6EC333D2.jpeg" data-caption="Smooth chanterelles growing on the forest floor" aria-label="Enlarge photo: Smooth chanterelles growing on the forest floor"><picture><source media="(min-width: 991px)" srcset="304E233C-8E6E-4F4C-9C77-E32C6EC333D2.jpeg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Smooth chanterelles growing on the forest floor" loading="lazy" decoding="async" width="5184" height="3888"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="816103E9-CE9F-429A-B45C-71D62A76BCFB.jpeg" data-caption="Thomas examining two shaggy ink caps" aria-label="Enlarge photo: Thomas examining two shaggy ink caps"><picture><source media="(min-width: 991px)" srcset="816103E9-CE9F-429A-B45C-71D62A76BCFB.jpeg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Thomas examining two shaggy ink caps" loading="lazy" decoding="async" width="5184" height="3888"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Amanita%20egregia%20%28Greg%29.JPG" data-caption="Amanita egregia" aria-label="Enlarge photo: Amanita egregia"><picture><source media="(min-width: 991px)" srcset="Amanita%20egregia%20%28Greg%29.JPG"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Amanita egregia" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Amanita%20muscaria%20%28invasive%29.JPG" data-caption="Fly agaric (Amanita muscaria)" aria-label="Enlarge photo: Fly agaric (Amanita muscaria)"><picture><source media="(min-width: 991px)" srcset="Amanita%20muscaria%20%28invasive%29.JPG"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Fly agaric (Amanita muscaria)" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Clavulinopsis%20depokensis.jpg" data-caption="Clavulinopsis depokensis" aria-label="Enlarge photo: Clavulinopsis depokensis"><picture><source media="(min-width: 991px)" srcset="Clavulinopsis%20depokensis.jpg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Clavulinopsis depokensis" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Morchella%20australiana.JPG" data-caption="Australian morel (Morchella australiana)" aria-label="Enlarge photo: Australian morel (Morchella australiana)"><picture><source media="(min-width: 991px)" srcset="Morchella%20australiana.JPG"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Australian morel (Morchella australiana)" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="subs2.jpg" data-caption="A closer look at mushrooms in the field" aria-label="Enlarge photo: A closer look at mushrooms in the field"><picture><source media="(min-width: 991px)" srcset="subs2.jpg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="A closer look at mushrooms in the field" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Undescribe%20smooth%20Cantharellus%20sp.jpeg" data-caption="An undescribed smooth chanterelle" aria-label="Enlarge photo: An undescribed smooth chanterelle"><picture><source media="(min-width: 991px)" srcset="Undescribe%20smooth%20Cantharellus%20sp.jpeg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="An undescribed smooth chanterelle" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Undescribed%20blonde%20morel.JPG" data-caption="An undescribed blonde morel" aria-label="Enlarge photo: An undescribed blonde morel"><picture><source media="(min-width: 991px)" srcset="Undescribed%20blonde%20morel.JPG"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="An undescribed blonde morel" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Undescribed%20pink%20chanterelles.JPG" data-caption="Undescribed pink chanterelles" aria-label="Enlarge photo: Undescribed pink chanterelles"><picture><source media="(min-width: 991px)" srcset="Undescribed%20pink%20chanterelles.JPG"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Undescribed pink chanterelles" loading="lazy" decoding="async"></picture></button>
+<button type="button" class="orientation-tile slideshow-repeat" data-photo="62AFC512-9314-4ABE-80D4-B1D37F465035.jpeg" data-caption="Northern rhubarb bolete (Boletellus sp.)" aria-label="Enlarge photo: Northern rhubarb bolete (Boletellus sp.)"><picture><source media="(min-width: 991px)" srcset="62AFC512-9314-4ABE-80D4-B1D37F465035.jpeg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Northern rhubarb bolete (Boletellus sp.)" loading="lazy" decoding="async" width="4096" height="3072"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="DB149263-EC2F-411E-83E0-84406C10227B.jpeg" data-caption="Mucilaginous purple webcaps (Cortinarius sp.)" aria-label="Enlarge photo: Mucilaginous purple webcaps (Cortinarius sp.)"><picture><source media="(min-width: 991px)" srcset="DB149263-EC2F-411E-83E0-84406C10227B.jpeg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Mucilaginous purple webcaps (Cortinarius sp.)" loading="lazy" decoding="async" width="4032" height="3024"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="304E233C-8E6E-4F4C-9C77-E32C6EC333D2.jpeg" data-caption="Smooth chanterelles growing on the forest floor" aria-label="Enlarge photo: Smooth chanterelles growing on the forest floor"><picture><source media="(min-width: 991px)" srcset="304E233C-8E6E-4F4C-9C77-E32C6EC333D2.jpeg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Smooth chanterelles growing on the forest floor" loading="lazy" decoding="async" width="5184" height="3888"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="816103E9-CE9F-429A-B45C-71D62A76BCFB.jpeg" data-caption="Thomas examining two shaggy ink caps" aria-label="Enlarge photo: Thomas examining two shaggy ink caps"><picture><source media="(min-width: 991px)" srcset="816103E9-CE9F-429A-B45C-71D62A76BCFB.jpeg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Thomas examining two shaggy ink caps" loading="lazy" decoding="async" width="5184" height="3888"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Amanita%20egregia%20%28Greg%29.JPG" data-caption="Amanita egregia" aria-label="Enlarge photo: Amanita egregia"><picture><source media="(min-width: 991px)" srcset="Amanita%20egregia%20%28Greg%29.JPG"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Amanita egregia" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Amanita%20muscaria%20%28invasive%29.JPG" data-caption="Fly agaric (Amanita muscaria)" aria-label="Enlarge photo: Fly agaric (Amanita muscaria)"><picture><source media="(min-width: 991px)" srcset="Amanita%20muscaria%20%28invasive%29.JPG"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Fly agaric (Amanita muscaria)" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Clavulinopsis%20depokensis.jpg" data-caption="Clavulinopsis depokensis" aria-label="Enlarge photo: Clavulinopsis depokensis"><picture><source media="(min-width: 991px)" srcset="Clavulinopsis%20depokensis.jpg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Clavulinopsis depokensis" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Morchella%20australiana.JPG" data-caption="Australian morel (Morchella australiana)" aria-label="Enlarge photo: Australian morel (Morchella australiana)"><picture><source media="(min-width: 991px)" srcset="Morchella%20australiana.JPG"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Australian morel (Morchella australiana)" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="subs2.jpg" data-caption="A closer look at mushrooms in the field" aria-label="Enlarge photo: A closer look at mushrooms in the field"><picture><source media="(min-width: 991px)" srcset="subs2.jpg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="A closer look at mushrooms in the field" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Undescribe%20smooth%20Cantharellus%20sp.jpeg" data-caption="An undescribed smooth chanterelle" aria-label="Enlarge photo: An undescribed smooth chanterelle"><picture><source media="(min-width: 991px)" srcset="Undescribe%20smooth%20Cantharellus%20sp.jpeg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="An undescribed smooth chanterelle" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Undescribed%20blonde%20morel.JPG" data-caption="An undescribed blonde morel" aria-label="Enlarge photo: An undescribed blonde morel"><picture><source media="(min-width: 991px)" srcset="Undescribed%20blonde%20morel.JPG"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="An undescribed blonde morel" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Undescribed%20pink%20chanterelles.JPG" data-caption="Undescribed pink chanterelles" aria-label="Enlarge photo: Undescribed pink chanterelles"><picture><source media="(min-width: 991px)" srcset="Undescribed%20pink%20chanterelles.JPG"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Undescribed pink chanterelles" loading="lazy" decoding="async"></picture></button>
 </div>
 <div class="orientation-grid" data-orientation="portrait" role="group" aria-label="Portrait photos">
 <button type="button" class="orientation-tile" data-photo="muscariaselfie.jpg" data-caption="Thomas holding a fly agaric mushroom" aria-label="Enlarge photo: Thomas holding a fly agaric mushroom"><img src="muscariaselfie.jpg" alt="Thomas holding a fly agaric mushroom" width="1152" height="1536" loading="lazy" decoding="async"></button>

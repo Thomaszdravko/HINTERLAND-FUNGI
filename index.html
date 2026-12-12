@@ -1135,6 +1135,59 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .orientation-gallery .orientation-tile img { object-fit: cover; }
     }
 </style>
+<style>
+    /* Field Notes homepage link: real text and the white mushroom artwork. */
+    #field-notes .text-column > .field-notes-wordmark {
+        position: relative;
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+        padding: 0;
+        container-type: inline-size;
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--accent);
+        color: #fff;
+        text-decoration: none;
+    }
+    #field-notes .field-notes-wordmark__title {
+        position: absolute;
+        left: max(5.65%, calc(50% - 190px));
+        top: 55%;
+        transform: translateY(-50%);
+        font-family: "League Spartan", Arial, sans-serif;
+        font-size: 21px;
+        font-size: clamp(14px, 7cqw, 29px);
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: .055em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+    #field-notes .field-notes-wordmark__art {
+        position: absolute;
+        bottom: 0;
+        right: max(5.65%, calc(50% - 190px));
+        width: 15.64%;
+        max-width: 53px;
+    }
+    #field-notes .field-notes-wordmark__art img {
+        width: 100%;
+        height: auto;
+        display: block;
+        pointer-events: none;
+    }
+    #field-notes .field-notes-wordmark:hover {
+        background: var(--accent-dark);
+    }
+    #field-notes .field-notes-wordmark:focus-visible {
+        outline: 2px solid var(--accent-dark);
+        outline-offset: 3px;
+    }
+    @media (min-width: 991px) {
+        #field-notes .field-notes-wordmark__art { max-width: 46px; }
+    }
+</style>
 </head>
 <body id="top">
     <div class="mast-space" aria-hidden="true"></div>
@@ -1403,12 +1456,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <p id="field-notes-preview" class="resource-preview">Level up your observations! Fungi Field Notes is an app that guides you through describing the fungi you find.<span id="field-notes-rest"> Copy your descriptions into iNaturalist, or save the app to your phone’s home screen to use it offline.</span> <button type="button" class="resource-toggle" aria-expanded="false" aria-controls="field-notes-rest" data-resource="Fungi Field Notes" hidden>Read more</button></p>
             <button id="field-notes-learn-more" class="field-notes-learn-more" type="button"
                     aria-haspopup="dialog" aria-controls="field-notes-modal">Learn more</button>
-            <a href="https://www.hinterlandfungi.com/fieldnotes"
-               style="display: flex; align-items: center; justify-content: center;
-                      background: var(--accent); border-radius: 10px; padding: 6px 18px;">
-                <img src="F0DDAC7C-41B1-47CB-861F-C2515BE0A024.png" alt="Fungi Field Notes"
-                     style="display: block; width: 100%; max-width: 270px;
-                            height: auto; object-fit: contain;">
+            <a class="field-notes-wordmark" href="https://www.hinterlandfungi.com/fieldnotes">
+                <span class="field-notes-wordmark__title">Fungi Field Notes</span>
+                <span class="field-notes-wordmark__art" aria-hidden="true">
+                    <img src="F40DADD6-CFEB-4C1A-9F4D-73DBE3B700E0.png" width="192" height="183" alt="">
+                </span>
             </a>
         </div>
     </div>

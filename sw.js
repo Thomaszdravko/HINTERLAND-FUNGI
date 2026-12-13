@@ -1,17 +1,19 @@
 /* Fungi Field Notes only. Does not cache or change the tours homepage. */
 "use strict";
-const CACHE = "hf-fieldnotes-v23";
+const CACHE = "hf-fieldnotes-v24";
 const app = new URL("fieldnotes.html", self.registration.scope);
 const files = [
   "manifest.json",
   "50870791-3153-404C-9B4C-053D063ED2BD.png",
   "C9245AEF-FB4C-4677-8AF3-BC90F3396EDB.png",
-  "9E781B61-E539-4117-AF53-450BCC5DACE0.png",
+  "54169C20-4C5C-449F-916E-504EFE33754E.png",
   "5C4AB994-E22C-4FA6-9D3B-13359ACD645D.png",
   "IMG_0238.png",
   "fieldnotes-icon-textured-192.png"
 ].map(name => new URL(name, self.registration.scope).href);
-const requiredImages = new Set(["50870791-3153-404C-9B4C-053D063ED2BD.png", "C9245AEF-FB4C-4677-8AF3-BC90F3396EDB.png", "9E781B61-E539-4117-AF53-450BCC5DACE0.png"].map(name => new URL(name, self.registration.scope).href));
+const homeBadge = new URL("54169C20-4C5C-449F-916E-504EFE33754E.png", self.registration.scope).href;
+const isPng = response => response.ok && (response.headers.get("Content-Type") || "").toLowerCase().startsWith("image/png");
+const requiredImages = new Set(["50870791-3153-404C-9B4C-053D063ED2BD.png", "C9245AEF-FB4C-4677-8AF3-BC90F3396EDB.png"].map(name => new URL(name, self.registration.scope).href));
 const appPaths = new Set([app.pathname, app.pathname.replace(/\.html$/, ""), app.pathname.replace(/\.html$/, "/")]);
 const allowedAssets = new Set(files.map(file => new URL(file).pathname));
 
@@ -27,7 +29,12 @@ self.addEventListener("install", event => {
       }
       await cache.put(file, response);
     }));
-    await Promise.allSettled(files.filter(file => !requiredImages.has(file)).map(file => cache.add(new Request(file, {cache: "reload"}))));
+    await Promise.allSettled(files.filter(file => !requiredImages.has(file)).map(async file => {
+      const request = new Request(file, {cache: "reload"});
+      if (file !== homeBadge) return cache.add(request);
+      const response = await fetch(request);
+      if (isPng(response)) await cache.put(file, response);
+    }));
   })());
 });
 
@@ -52,7 +59,7 @@ self.addEventListener("fetch", event => {
     const key = navigation ? app.href : url.origin + url.pathname;
     try {
       const response = navigation ? await fetch(request, {cache: "no-cache"}) : await fetch(request);
-      if(response.ok){
+      if(response.ok && (key !== homeBadge || isPng(response))){
         try { await cache.put(key, response.clone()); } catch {}
         return response;
       }

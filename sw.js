@@ -1,17 +1,17 @@
 /* Fungi Field Notes only. Does not cache or change the tours homepage. */
 "use strict";
-const CACHE = "hf-fieldnotes-v24";
+const CACHE = "hf-fieldnotes-v25";
 const app = new URL("fieldnotes.html", self.registration.scope);
 const files = [
   "manifest.json",
   "50870791-3153-404C-9B4C-053D063ED2BD.png",
   "C9245AEF-FB4C-4677-8AF3-BC90F3396EDB.png",
-  "54169C20-4C5C-449F-916E-504EFE33754E.png",
+  "3CF89AA7-F60D-4A6C-A5AB-F4541CA5D6C6.png",
   "5C4AB994-E22C-4FA6-9D3B-13359ACD645D.png",
   "IMG_0238.png",
   "fieldnotes-icon-textured-192.png"
 ].map(name => new URL(name, self.registration.scope).href);
-const homeBadge = new URL("54169C20-4C5C-449F-916E-504EFE33754E.png", self.registration.scope).href;
+const homeBadge = new URL("3CF89AA7-F60D-4A6C-A5AB-F4541CA5D6C6.png", self.registration.scope).href;
 const isPng = response => response.ok && (response.headers.get("Content-Type") || "").toLowerCase().startsWith("image/png");
 const requiredImages = new Set(["50870791-3153-404C-9B4C-053D063ED2BD.png", "C9245AEF-FB4C-4677-8AF3-BC90F3396EDB.png"].map(name => new URL(name, self.registration.scope).href));
 const appPaths = new Set([app.pathname, app.pathname.replace(/\.html$/, ""), app.pathname.replace(/\.html$/, "/")]);

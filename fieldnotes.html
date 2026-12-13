@@ -12,9 +12,9 @@ if (/\/fieldnotes\/$/.test(location.pathname)) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Fungi Field Notes</title>
 
-<link rel="icon" type="image/png" href="A79664B5-4147-40FF-A028-93EDC844C2F2.png" />
-<link rel="shortcut icon" href="A79664B5-4147-40FF-A028-93EDC844C2F2.png" />
-<link rel="apple-touch-icon" href="A79664B5-4147-40FF-A028-93EDC844C2F2.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="5C4AB994-E22C-4FA6-9D3B-13359ACD645D.png" />
+<link rel="shortcut icon" href="5C4AB994-E22C-4FA6-9D3B-13359ACD645D.png" />
+<link rel="apple-touch-icon" href="5C4AB994-E22C-4FA6-9D3B-13359ACD645D.png" />
 
 <style>
   :root{
@@ -1457,6 +1457,10 @@ label,.notesLabel,#content .field label,.fieldLabel{color:var(--white);font-fami
 #content .gpsRow > .btn,#content .gpsRow > .btn:hover,#navSticky #prevBtn.restartAction,#navSticky #prevBtn.restartAction:hover{background:#fafafa;color:#172d3b;border:1px solid #97b1be}
 #content .gpsStatus:not(:empty){background:#292c2c;color:#d8e2e5;font-size:13px;line-height:1.18;margin-top:6px;padding:6px 8px}
 
+#inatStatus:not([hidden]){margin-top:10px;font-size:.95rem;line-height:1.35}
+#inatStatus a{color:#bae9ff;display:inline-block;margin:.25rem .75rem 0 0}
+#inatStatus a[hidden]{display:none}
+
 /* The approved Field Notes home layout. All three images are separate files. */
 :root{--field-gills:linear-gradient(#14191b22,#14191b55),url("./C9245AEF-FB4C-4677-8AF3-BC90F3396EDB.png");--forest-backdrop:url("./C9245AEF-FB4C-4677-8AF3-BC90F3396EDB.png");--forest-fallback:#282b2c}
 .forestBackdrop,.start{background:var(--field-gills) center/cover no-repeat #282b2c}
@@ -1480,7 +1484,9 @@ label,.notesLabel,#content .field label,.fieldLabel{color:var(--white);font-fami
 .start .startActions > .btn:hover{background:transparent;text-decoration:underline}
 .start .modeBtns .btn:focus-visible,.start .startActions .btn:focus-visible{outline:2px solid #a8ddf4;outline-offset:2px}
 .home-badge{width:var(--home-width);display:flex;justify-content:flex-start;pointer-events:none}
-.home-badge img{display:block;width:clamp(34px,10.7vw,46px);height:auto;aspect-ratio:1;margin-left:4.35%;object-fit:contain;border-radius:50%}
+.home-badge a{display:block;position:relative;margin-left:4.35%;pointer-events:auto;border-radius:50%}
+.home-badge a::after{content:"";position:absolute;inset:-6px}
+.home-badge img{display:block;width:clamp(34px,10.7vw,46px);height:auto;aspect-ratio:1;object-fit:contain;border-radius:50%}
 @media(max-height:525px){.home-shell{padding-block:18px;gap:10px}.start .startCard{margin-bottom:0}.start .welcomeHero{max-height:none}.home-badge{align-self:end}}
 @media(min-width:769px) and (hover:hover){.home-shell{--home-width:min(100%,425px)}}
 .start .modeBtns .btn{ text-transform:uppercase; }
@@ -1524,7 +1530,7 @@ label,.notesLabel,#content .field label,.fieldLabel{color:var(--white);font-fami
       <button class="btn secondary" id="iosInstallBtn" onclick="showIOSInstallModal()" style="display:none;">Add to home screen</button>
     </div>
   </div>
-  <div class="home-badge"><img src="./9E781B61-E539-4117-AF53-450BCC5DACE0.png" alt="Hinterland Fungi" width="1536" height="1536"></div>
+  <div class="home-badge"><a href="https://www.hinterlandfungi.com/" target="_blank" rel="noopener noreferrer"><img src="./9E781B61-E539-4117-AF53-450BCC5DACE0.png" alt="Hinterland Fungi" width="1536" height="1536"></a></div>
  </div>
 </div>
 
@@ -1616,6 +1622,11 @@ label,.notesLabel,#content .field label,.fieldLabel{color:var(--white);font-fami
           <img src="IMG_0238.png" alt="iNaturalist" class="inatIcon">
           <span>Copy to Clipboard and Open iNaturalist</span>
         </button>
+      </div>
+      <div id="inatStatus" role="status" hidden>
+        <span id="inatStatusText"></span>
+        <a href="inaturalistmobile:///" id="inatAppLink" hidden>Open the iNaturalist app</a>
+        <a href="https://www.inaturalist.org/observations/new" target="_blank" rel="noopener noreferrer">Use iNaturalist in the browser</a>
       </div>
     </div>
     <div class="reviewActions">
@@ -3797,10 +3808,14 @@ function startAgain(){
       document.getElementById("output").style.display = "none";
       document.getElementById("output").textContent = "";
       document.getElementById("outputActions").style.display = "none";
+      document.getElementById("inatStatus").hidden = true;
       document.getElementById("finalBtns").style.display = "none";
       document.getElementById("notes").value = "";
-      document.getElementById("start").style.display = "flex";
+      const home = document.getElementById("start");
+      home.style.removeProperty("display"); // Restore the CSS layout, not the legacy flex layout.
+      home.scrollTop = 0;
       render();
+      home.querySelector(".modeBtns .btn")?.focus({preventScroll:true});
     }
   );
 }
@@ -4513,6 +4528,15 @@ function generateListDescription(){
   return out || "No data recorded yet.";
 }
 
+// Sentence case for app-authored labels only, never user-entered text.
+function writtenOptionCase(value){
+  return value.replace(/\p{L}[\p{L}\p{M}]*/gu, word => {
+    if(/^(?:[A-Z]{2,4}|Helvella|Gyromitra|Melzer|KOH|HCl|NH)$/u.test(word)) return word;
+    return word.toLowerCase();
+  });
+}
+const writtenLabel = value => capitaliseSentenceStart(writtenOptionCase(value));
+
 /* Deterministic offline prose. These templates never add unrecorded traits. */
 function composeObservation(){
   const observedSections = recordSections().filter(sec => !isSectionHidden(sec.key));
@@ -4524,7 +4548,7 @@ function composeObservation(){
     values.forEach(value => seen.add(value));
     claimed.set(key, seen);
   };
-  const normal = value => value === "Not sure" ? "uncertain" : lowerFirst(value)
+  const normal = value => value === "Not sure" ? "uncertain" : writtenOptionCase(value)
     .replace(/\s+\/\s+|\//g, " or ").replace(/\s*&\s*/g, " and ");
   const words = values => joinHuman(values.map(normal));
   const get = (key, custom) => {
@@ -4551,7 +4575,7 @@ function composeObservation(){
       const note = visibleNotes.has(key) && getNote(key);
       if(note && !consumedNotes.has(key)){
         consumedNotes.add(key);
-        emit(group, (label || names.get(key)) + ": " + note);
+        emit(group, writtenLabel(label || names.get(key)) + ": " + note);
       }
     }
   };
@@ -4805,7 +4829,28 @@ function composeObservation(){
   addFieldNotes(reactions,["spore_print"],"Spore notes");
   const odour = getNote("odour");
   const odourQuality = get("odour_quality");
-  if(odourQuality || odour) r("Odour: " + [odourQuality,odour].filter(Boolean).join("; "));
+  if(getArray("odour_quality").includes("None detected")){
+    mark("odour_quality");
+    r("No odour detected");
+  } else if(odourQuality) {
+    r(odourQuality + " odour");
+  }
+  if(odour){
+    if(odourQuality || getArray("odour_quality").includes("None detected")){
+      r(odour);
+    } else {
+      const descriptor = odour.match(/^(farinaceous|raphanoid|aniseed-like|fruity|phenolic|garlic-like|spermatic|putrid)(?:[.!]?$|\s+(.*))/i);
+      if(descriptor && !/^odours?\b/i.test(descriptor[2] || "")){
+        r(descriptor[1].toLowerCase() + " odour" + (descriptor[2] ? " " + descriptor[2] : ""));
+      } else if (/^(?:none(?: detected)?|no odour(?: detected)?)[.!]?$/i.test(odour)) {
+        r("No odour detected");
+      } else if(/\bodour\b/i.test(odour)) {
+        r(odour);
+      } else {
+        r("Odour described as " + odour);
+      }
+    }
+  }
   if(visible.has("chemical_reactions")){
     for(const observation of chemicalReactionLines()) r(observation);
   }
@@ -4855,11 +4900,11 @@ function composeObservation(){
     recorded.add(sec.key);
     if(sec.key !== "fungus_type"){
       const notYetWorded = getArray(sec.key).filter(v => v && !claimed.get(sec.key)?.has(v));
-      if(notYetWorded.length) qualifiers.push(sec.title + ": " + notYetWorded.join(", "));
+      if(notYetWorded.length) qualifiers.push(writtenOptionCase(sec.title) + ": " + notYetWorded.map(writtenOptionCase).join(", "));
     }
     const note = getNote(sec.key);
     if(note && !consumedNotes.has(sec.key) && sec.key !== "odour" && !(sec.key === "bruising_location" && bruise)){
-      notes.push(sec.title + ": " + note);
+      notes.push(writtenLabel(sec.title) + ": " + note);
     }
   }
   const groups = [morphology,reactions,setting].flatMap(group => {
@@ -4895,13 +4940,62 @@ function generateWrittenDescription(){
   return output;
 }
 
-function copyAndOpenINat(){
-  const txt = currentOutputOrList();
-  if(!txt) return;
-  if(navigator.clipboard && txt){
-    navigator.clipboard.writeText(txt).catch(()=>{});
+const INAT_WEB = "https://www.inaturalist.org/observations/new";
+const INAT_IOS = "inaturalistmobile:///";
+
+function copyDuringTap(text){
+  // A synchronous copy on iOS keeps both operations in the original tap.
+  const before = document.activeElement;
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.readOnly = true;
+  area.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px;pointer-events:none";
+  document.body.appendChild(area);
+  area.focus({preventScroll:true});
+  area.select();
+  area.setSelectionRange(0, text.length);
+  let copied = false;
+  try { copied = document.execCommand("copy"); } catch {}
+  area.remove();
+  before?.focus({preventScroll:true});
+  return copied;
+}
+
+function handOffToINat(text){
+  if(!text) return;
+  const ios = isIOS();
+  if(!ios){
+    if(navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {
+      if(!copyDuringTap(text)) alert("Could not copy automatically. Select and copy the description manually.");
+    });
+    else if(!copyDuringTap(text)) alert("Could not copy automatically. Select and copy the description manually.");
+    window.open(INAT_WEB, "_blank", "noopener,noreferrer");
+    return;
   }
-  window.open("https://www.inaturalist.org/observations/new", "_blank");
+  const status = document.getElementById("inatStatus");
+  const message = document.getElementById("inatStatusText");
+  document.getElementById("inatAppLink").hidden = false;
+  status.hidden = false;
+  if(copyDuringTap(text)){
+    message.textContent = "Copied. Paste into your iNaturalist observation.";
+    launchINatIOS();
+  } else if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(() => {
+      message.textContent = "Copied. Tap below to open iNaturalist.";
+    }, () => {
+      message.textContent = "Could not copy automatically. Copy the description manually before opening iNaturalist.";
+    });
+  } else {
+    message.textContent = "Could not copy automatically. Copy the description manually before opening iNaturalist.";
+  }
+}
+
+function launchINatIOS(){
+  window.location.assign(INAT_IOS);
+}
+
+function copyAndOpenINat(){
+  handOffToINat(currentOutputOrList());
 }
 
 function isIOS() {
@@ -5075,12 +5169,23 @@ function renderForayLog(){
     openINatBtn.className = "btn primary tiny";
     openINatBtn.textContent = "Open iNat";
     openINatBtn.onclick = () => {
-      const t = item.text || "";
-      if(navigator.clipboard && t){
-        navigator.clipboard.writeText(t).catch(()=>{});
+      if(!isIOS()) return handOffToINat(item.text || "");
+      // The log is an overlay and can be opened outside Review.
+      const copied = copyDuringTap(item.text || "");
+      if(copied){
+        launchINatIOS();
+      } else {
+        alert("Could not copy automatically. Copy the saved description before opening iNaturalist.");
       }
-      window.open("https://www.inaturalist.org/observations/new", "_blank");
     };
+    if(isIOS()){
+      const inatWeb = document.createElement("a");
+      inatWeb.href = INAT_WEB;
+      inatWeb.target = "_blank";
+      inatWeb.rel = "noopener noreferrer";
+      inatWeb.textContent = "Use iNaturalist in the browser";
+      btns.appendChild(inatWeb);
+    }
 
     const delBtn = document.createElement("button");
     delBtn.className = "btn secondary tiny";

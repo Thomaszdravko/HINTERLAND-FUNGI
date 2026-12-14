@@ -1195,8 +1195,169 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .logo-web-colour { clip-path: circle(46.6% at 50% 50%); }
 #field-notes .field-notes-wordmark:hover { background: #456554; }
 </style>
+<style id="hinterland-homepage-theme">
+
+
+@media(min-width:991px) {
+ .homepage-card-grid > .mobile-slideshow {display:block;grid-column:2;grid-row:span var(--tile-span,160);height:auto;aspect-ratio:4/3;position:relative;overflow:hidden;isolation:isolate;background:#171310;border:1px solid var(--brown-line);border-radius:12px;}
+ .homepage-card-grid .mobile-slide {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center!important;opacity:0;pointer-events:none;}
+ .homepage-card-grid .mobile-slide.is-current {opacity:1;z-index:1;}
+ .homepage-card-grid .mobile-slide img {object-fit:contain;object-position:center!important;}
+ .homepage-card-grid .mobile-slideshow .booking-hero-button {display:none;}
+ .homepage-card-grid .mobile-slide-toggle:not([hidden]) {position:absolute;z-index:3;bottom:10px;right:10px;width:36px;height:32px;border:1px solid #faf5e7;border-radius:6px;background:#171310a8;color:#faf5e7;cursor:pointer;}
+ .homepage-card-grid .mobile-slide-toggle:not([hidden])::after {content:"Ⅱ";}
+ .homepage-card-grid .mobile-slide-toggle[aria-label="Play slideshow"]::after {content:"▶";}
+}
+#sessions .session-tagline-label {display:block;height:13px;width:auto;max-width:100%;margin-inline:auto;}
+#sessions .session-label-text {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+
+.homepage-card-grid {display:contents;}
+@media(min-width:991px) {
+ .homepage-card-grid {display:grid;width:min(1100px,92%);margin:18px auto 0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:2px;grid-auto-flow:row dense;column-gap:18px;align-items:start;}
+ .homepage-card-grid > :is(.section,.ticket-section) {width:100%;margin:0;min-width:0;grid-row:span var(--tile-span,60);}
+ .homepage-card-grid > :is(#sessions,#bio) {grid-column:1;}
+ .homepage-card-grid > :is(#field-notes,#afdi,#tour-info) {grid-column:2;}
+ #field-notes,#afdi {min-height:132px;display:grid;align-content:end;}
+ #tour-info .orientation-grid[data-orientation="landscape"] {grid-template-columns:repeat(2,minmax(0,1fr));}
+ #tour-info .orientation-grid[data-orientation="portrait"] {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+
+:root {
+ --soft-black:rgba(22,19,17,.9);
+ --header-near-black:#171310;
+ --accent:#547765;
+ --accent-dark:#547765;
+ --accent-soft:#d0ded7;
+ --coffee:#38271e;
+ --espresso:#241810;
+ --brown-line:#735540;
+ --paper:#faf4e9;
+ --ink:#342820;
+ --shadow:0 6px 18px rgba(26,15,10,.3);
+ --panel:rgba(255,250,242,.91);
+}
+body {background:#261f19;color:var(--ink);isolation:isolate;}
+.desktop-bg-tone {display:contents;}
+.bark-backdrop {position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:-2;filter:blur(clamp(25px,4.3vw,58px)) saturate(.50) brightness(.73);transform:scale(1.51);}
+body::before {content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:linear-gradient(140deg,rgba(44,27,17,.25),rgba(30,22,17,.43)),url("77173BEE-7160-4C10-B8CF-A715095E01DF.jpeg") 50% 27%/cover no-repeat;
+ filter:blur(3px) grayscale(.57) sepia(.52) brightness(.74);
+ opacity:.48;
+}
+.badge-green-bokeh {position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:linear-gradient(113deg,transparent 37%,rgb(84 119 101 / .03) 55%,rgb(84 119 101 / .29) 89%,rgb(64 95 79 / .26) 100%);
+}
+@media (min-width:991px) {
+ .badge-green-bokeh {visibility:hidden;}
+ .bark-backdrop {filter:blur(clamp(7px,1.05vw,16px)) saturate(.84) brightness(.83);transform:scale(1.42);}
+ body::before {display:none;}
+ .desktop-bg-tone {display:block;position:fixed;inset:0;pointer-events:none;z-index:-2;overflow:hidden;filter:url(#thomas-photo-tone);}
+ .desktop-bg-tone .bark-backdrop {z-index:0;}
+ .desktop-bg-tone::after {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 88% 47%,rgb(64 82 51 / .19),transparent 50%),radial-gradient(ellipse at 12% 22%,rgb(97 65 44 / .15),transparent 47%),linear-gradient(145deg,rgb(18 16 13 / .32),rgb(17 19 14 / .52));}
+}
+.desktop-brand-banner { background:var(--coffee); color:#fff; }
+.hero-intro { background:var(--soft-black); }
+.desktop-tagline-strip { background:var(--soft-black); margin:calc(clamp(16px, 2.25vw, 30px) - 8px) -24px calc(-1 * clamp(16px, 2vw, 28px)); padding:8px 24px clamp(16px, 2vw, 28px); }
+.desktop-tagline-strip .desktop-brand-tagline { margin:0 auto; }
+.hero-intro img,.desktop-brand-tagline,.desktop-brand-wordmark,.museum-brand .legacy-wordmark { mix-blend-mode:screen; }
+.museum-brand img.mast-badge { background:#fff; }
+.desktop-brand-badge,.museum-brand img.mast-badge { object-fit:contain; }
+.ticket-section,.terms-modal-content,#field-notes-modal,.field-notes-modal-body .close,.ticket-button { background:var(--paper); color:var(--ink); }
+.container,.section,.ticket-section,footer {background:var(--header-near-black);color:var(--paper);}
+#field-notes-modal,.terms-modal-content,.field-notes-modal-body .close {background:var(--header-near-black);color:var(--paper);}
+.container .title,.section .title,.ticket-section .title {color:var(--paper);}
+#field-notes .field-notes-learn-more,.resource-toggle,.field-notes-modal-body h2,#bio .text-column a {color:#b5cfbe !important;}
+.resource-toggle:focus-visible,#field-notes .field-notes-learn-more:focus-visible,#field-notes .field-notes-wordmark:focus-visible {outline-color:#b5cfbe;}
+@media (max-width:990px) {.container,.section,.ticket-section,footer {background:var(--soft-black);}}
+.container,.section,.ticket-section,footer,.terms-modal-content,#field-notes-modal { border-color:var(--brown-line); }
+
+#field-notes .field-notes-wordmark:hover,#sessions .tour-alerts-button:hover {background:#3f6050;}
+.ticket-button:hover { background:var(--espresso); color:white; }
+
+footer a { color:#faf4e9; }
+.modal { background-color:rgba(35,24,18,.93); }
+#field-notes-modal::backdrop { background:rgba(35,24,18,.78); }
+@media(max-width:990px) {
+ .mobile-slideshow .booking-hero-button { background:rgba(0,0,0,.24); border-color:var(--accent); color:#fff; }
+ .mobile-slideshow .booking-hero-button .booking-label {filter:drop-shadow(0 1px 2px #000);}
+ .mobile-slideshow .booking-hero-button:hover,.mobile-slideshow .booking-hero-button:active {background:rgba(0,0,0,.36)}
+}
+.desktop-merch,.desktop-slide-step {display:none;}
+@media(min-width:991px){
+ .homepage-card-grid>#bio {order:2;}
+ .homepage-card-grid .mobile-slide-toggle:not([hidden]),.homepage-card-grid .desktop-slide-step {
+  position:absolute;z-index:4;display:grid;place-items:center;width:42px;height:42px;padding:0;
+  border:1px solid rgb(249 244 227 / .72);border-radius:8px;background:transparent;color:#f9f4e3;
+  filter:drop-shadow(0 1px 2px #000);cursor:pointer;
+ }
+ .homepage-card-grid .desktop-slide-step {top:50%;transform:translateY(-50%);}
+ .homepage-card-grid .desktop-slide-step[data-slide-step="-1"] {left:12px;}
+ .homepage-card-grid .desktop-slide-step[data-slide-step="1"] {right:12px;}
+ .homepage-card-grid .mobile-slide-toggle:not([hidden]) {display:none;}
+ .homepage-card-grid .mobile-slide-toggle:not([hidden]):hover,.homepage-card-grid .desktop-slide-step:hover {background:rgb(0 0 0 / .22);}
+}
+
+
+.museum-mast,.museum-nav,.museum-panel,.museum-toggle,.has-hover-menu .menu-peek,.social-container.social-strip { background:var(--soft-black);color:#fff; }
+.museum-toggle { background:transparent; }
+.museum-mast,.museum-panel,.museum-nav summary,.museum-nav .museum-direct {border-color:var(--accent)}
+.museum-panel a { background:#38271e;color:white; }
+.museum-panel a:hover { background:#583c2a; }
+.desktop-centered-name {display:none;}
+@media (min-width:991px) {
+ .museum-mast,.museum-nav,.museum-panel,.has-hover-menu .menu-peek,
+ .desktop-brand-banner,.desktop-tagline-strip {background:var(--header-near-black);}
+ :root {--mast-height:64px;}
+ .museum-mast {border-bottom:0;}
+ .museum-head.wrap {width:min(92%,1100px);height:var(--mast-height);position:relative;}
+ .museum-brand img.mast-badge {width:40px;height:40px;}
+ .museum-brand .legacy-wordmark {display:none;}
+ .desktop-centered-name {display:block;position:absolute;left:50%;top:calc(50% + 4px);transform:translate(-50%,-50%);width:clamp(420px,35vw,495px);height:auto;mix-blend-mode:screen;pointer-events:none;}
+ .desktop-centered-name .old-lettering {filter:contrast(1.18) grayscale(1);}
+ .museum-toggle {display:flex;align-items:center;gap:9px;min-height:44px;padding:0 2px 0 10px;border:0;color:#fff;font:750 16px "Source Sans 3",Arial,sans-serif;cursor:pointer;}
+ .museum-toggle svg {width:22px;height:22px;}
+ .museum-nav {display:none;position:absolute;inset:100% 0 auto auto;width:320px;padding:7px 18px 16px;flex-direction:column;align-items:stretch;gap:0;max-height:calc(100vh - var(--mast-height));overflow:auto;box-shadow:0 10px 22px #0008;}
+ .museum-nav.is-open {display:flex;}
+ .museum-nav .museum-direct,.museum-nav summary {font-size:17px;justify-content:space-between;border-bottom:1px solid var(--accent);}
+ .museum-panel {position:static;box-shadow:none;border:0;}
+ .museum-panel .wrap {width:100%;grid-template-columns:1fr;gap:5px;padding:8px 0;}
+ .museum-nav .menu-social-row {display:flex;align-items:center;gap:10px;margin:8px 0 0;}
+ .museum-nav .menu-social-row > a {display:grid;place-items:center;width:44px;height:44px;margin:0;}
+ .museum-nav .menu-social-row img {width:24px;height:24px;}
+ .desktop-brand-banner {padding:0;}
+ .desktop-brand-inner {display:none;}
+ .desktop-tagline-strip {margin:0;padding:0 20px 13px;}
+ .desktop-tagline-strip .desktop-brand-tagline {width:min(100%,410px);}
+
+}
+
+
+:root {--badge-cream:#f9f4e3;}
+.container,.section,.ticket-section,footer,.container .title,.section .title,.ticket-section .title,
+#field-notes-modal,.terms-modal-content,.field-notes-modal-body .close,
+.museum-mast,.museum-brand,.museum-nav,.museum-toggle,.museum-panel a,
+#field-notes .text-column > .field-notes-wordmark,#sessions .tour-alerts-button,
+.ticket-button:hover,.mobile-slideshow .booking-hero-button,.desktop-brand-banner {
+ color:var(--badge-cream);
+}
+.hero-intro img,.desktop-brand-tagline,.desktop-centered-name,.museum-brand .legacy-wordmark {
+ mix-blend-mode:normal;
+ filter:url(#badge-cream-ink);
+}
+#afdi .text-column > a > img,#field-notes .field-notes-wordmark__art img {filter:url(#badge-art-ink);}
+#sessions .ticket-button {background:var(--badge-cream);border:3px solid var(--accent);padding:15px 13px;min-height:52px;display:flex;align-items:center;justify-content:center;color:var(--ink);}
+#sessions .ticket-button:hover {background:#efe5ce;border-color:var(--accent);}
+#sessions .ticket-button:focus-visible {outline-color:var(--badge-cream);}
+ 
+.museum-brand img.mast-badge,.social-container img {filter:url(#hf-mono-cream);}
+.museum-toggle,.museum-nav,.museum-panel a,.desktop-slide-step {color:var(--badge-cream);}
+.museum-nav .menu-social-row > a > svg {stroke:var(--badge-cream);}
+
+</style>
 </head>
-<body id="top">
+<body id="top"><div class="badge-green-bokeh" aria-hidden="true"></div><div class="desktop-bg-tone"><svg class="bark-backdrop" aria-hidden="true" focusable="false" viewBox="16 85 224 755" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><image href="62AFC512-9314-4ABE-80D4-B1D37F465035.jpeg" width="1200" height="900"/></svg></div>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="hf-mono-cream" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope=".9764706"/><feFuncG type="linear" slope=".9568627"/><feFuncB type="linear" slope=".8901961"/></feComponentTransfer></filter><filter id="badge-cream-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.9764706 0 0 0 0 0.9568627 0 0 0 0 0.8901961 .2126 .7152 .0722 0 0"/></filter><filter id="badge-art-ink" color-interpolation-filters="sRGB"><feFlood flood-color="#f9f4e3" result="ink"/><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter><filter id="earth-tone-bokeh" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".85 .10 .01 0 0 .12 .72 .12 0 0 .10 .44 .10 0 0 0 0 0 1 0"/></filter><filter id="thomas-photo-tone" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.8876981 0.0557065 0.0745045 0.0000000 -0.0107556 0.1672493 0.5864157 0.2649031 0.0000000 -0.0000210 -0.1017297 0.4561124 0.6005675 0.0000000 0.0107179 0 0 0 1 0"/></filter><image id="hf-tagline-glyph-source" href="DB3CFC0D-A5EA-46DC-9925-DC4E068C8BFF.png" width="8192" height="348"/><filter id="hf-tagline-button-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .2039216 0 0 0 0 .1568627 0 0 0 0 .1254902 .2126 .7152 .0722 0 0"/></filter></defs></svg>
     <div class="mast-space" aria-hidden="true"></div>
 <div class="hover-menu">
     <button class="menu-peek" type="button" aria-controls="mast" aria-expanded="false">Menu <span aria-hidden="true"></span></button>
@@ -1209,7 +1370,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <svg x="0" y="151" width="578" height="145" viewBox="1131 193 578 145" overflow="hidden"><use href="#hf-original-type"/></svg>
         </g>
     </svg></a>
-    <button class="museum-toggle" aria-expanded="false" aria-controls="museum-nav" type="button">Menu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <svg class="desktop-centered-name" viewBox="0 0 1928 145" role="img" aria-label="Hinterland Fungi" focusable="false" xmlns="http://www.w3.org/2000/svg">
+ <defs><image id="hf-desktop-full-type" href="IMG_0934.jpeg" width="3501" height="374"/></defs>
+ <g class="old-lettering">
+  <svg x="0" y="5" width="1272" height="135" viewBox="1122 45 1272 135" overflow="hidden"><use href="#hf-desktop-full-type"/></svg>
+  <svg x="1350" y="0" width="578" height="145" viewBox="1131 193 578 145" overflow="hidden"><use href="#hf-desktop-full-type"/></svg>
+ </g>
+</svg><button class="museum-toggle" aria-expanded="false" aria-controls="museum-nav" type="button">Menu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
     <nav class="museum-nav" id="museum-nav" aria-label="Main navigation">
       <a class="museum-direct" href="#sessions">Tickets</a>
       <details><summary>Tours</summary><div class="museum-panel"><div class="wrap">
@@ -1261,12 +1428,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </g>
     </svg>
         </div>
-        <img class="desktop-brand-tagline" src="DB3CFC0D-A5EA-46DC-9925-DC4E068C8BFF.png" width="8192" height="348" alt="Explore the diversity of fungi in the Gold Coast Hinterland">
+        <div class="desktop-tagline-strip"><img class="desktop-brand-tagline" src="DB3CFC0D-A5EA-46DC-9925-DC4E068C8BFF.png" width="8192" height="348" alt="Explore the diversity of fungi in the Gold Coast Hinterland"></div>
     </section>
 
     <section class="chanterelle-hero mobile-slideshow" aria-label="Hinterland fungi photos">
         <picture class="mobile-slide is-current">
-            <source media="(max-width: 990px)" srcset="62AFC512-9314-4ABE-80D4-B1D37F465035.jpeg">
+            <source srcset="62AFC512-9314-4ABE-80D4-B1D37F465035.jpeg">
             <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Northern rhubarb boletes growing on a mossy trunk" style="object-position:45% 50%" fetchpriority="high">
         </picture>
         <img class="mobile-slide" data-src="816103E9-CE9F-429A-B45C-71D62A76BCFB.jpeg" alt="Thomas examining two shaggy ink caps" style="object-position:51% 48%" aria-hidden="true" decoding="async">
@@ -1285,7 +1452,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <img class="mobile-slide" data-src="mycena interrupa.jpg" alt="Mycena interrupta" style="object-position:50% 50%" aria-hidden="true" decoding="async">
         <img class="mobile-slide" data-src="stinkhorn2.jpg" alt="Stinkhorn" style="object-position:50% 50%" aria-hidden="true" decoding="async">
         <img class="mobile-slide" data-src="2EC4CEDD-514E-40C0-94DE-63FAA66D2F85.jpeg" alt="Smooth chanterelles growing on the forest floor" style="object-position:50% 50%" aria-hidden="true" decoding="async">
-        <button type="button" class="mobile-slide-toggle" aria-label="Pause slideshow" hidden></button>
+        <button class="desktop-slide-step" data-slide-step="-1" type="button" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="desktop-slide-step" data-slide-step="1" type="button" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" class="mobile-slide-toggle" aria-label="Pause slideshow" hidden></button>
         <a class="booking-hero-button" href="https://www.trybooking.com/au/event/eventlist/hinterlandfungi" aria-label="Book now"><svg class="booking-label" xmlns="http://www.w3.org/2000/svg" viewBox="68 -1354 10567 1388" aria-hidden="true" focusable="false"><g fill="#fff"><path transform="translate(0 0) scale(1 -1)" d="M78 1320H590Q706 1320 804.0 1287.5Q902 1255 961.5 1183.5Q1021 1112 1021 994Q1021 919 993.5 860.5Q966 802 917.5 764.0Q869 726 806 710Q864 702 912.0 678.5Q960 655 995.5 615.0Q1031 575 1050.5 516.0Q1070 457 1070 378Q1070 265 1016.5 180.0Q963 95 864.5 47.5Q766 0 629 0H78ZM466 306H520Q563 306 594.5 315.5Q626 325 643.5 349.5Q661 374 661 418Q661 484 623.0 504.5Q585 525 520 525H466ZM466 824H518Q555 824 581.5 832.5Q608 841 622.5 863.0Q637 885 637 923Q637 981 605.5 997.5Q574 1014 518 1014H466Z"/><path transform="translate(1163 0) scale(1 -1)" d="M442 661Q442 572 478.0 498.5Q514 425 579.0 381.5Q644 338 731 338Q819 338 884.0 381.5Q949 425 985.0 498.5Q1021 572 1021 661Q1021 750 985.0 823.0Q949 896 884.0 940.0Q819 984 731 984Q644 984 579.0 940.0Q514 896 478.0 823.0Q442 750 442 661ZM38 661Q38 805 90.5 929.5Q143 1054 237.0 1147.0Q331 1240 457.5 1292.0Q584 1344 731 1344Q881 1344 1007.5 1292.0Q1134 1240 1227.5 1147.0Q1321 1054 1372.5 929.5Q1424 805 1424 661Q1424 516 1374.0 391.5Q1324 267 1231.5 173.5Q1139 80 1012.0 28.0Q885 -24 731 -24Q573 -24 445.5 28.0Q318 80 227.0 173.5Q136 267 87.0 391.5Q38 516 38 661Z"/><path transform="translate(2684 0) scale(1 -1)" d="M442 661Q442 572 478.0 498.5Q514 425 579.0 381.5Q644 338 731 338Q819 338 884.0 381.5Q949 425 985.0 498.5Q1021 572 1021 661Q1021 750 985.0 823.0Q949 896 884.0 940.0Q819 984 731 984Q644 984 579.0 940.0Q514 896 478.0 823.0Q442 750 442 661ZM38 661Q38 805 90.5 929.5Q143 1054 237.0 1147.0Q331 1240 457.5 1292.0Q584 1344 731 1344Q881 1344 1007.5 1292.0Q1134 1240 1227.5 1147.0Q1321 1054 1372.5 929.5Q1424 805 1424 661Q1424 516 1374.0 391.5Q1324 267 1231.5 173.5Q1139 80 1012.0 28.0Q885 -24 731 -24Q573 -24 445.5 28.0Q318 80 227.0 173.5Q136 267 87.0 391.5Q38 516 38 661Z"/><path transform="translate(4205 0) scale(1 -1)" d="M749 693 1224 0H763L416 555V0H29V1320H416V824L730 1320H1165Z"/><path transform="translate(5717 0) scale(1 -1)" d="M422 968 451 963V0H64V1320H587L1018 360L989 354V1320H1376V0H850Z"/><path transform="translate(7234 0) scale(1 -1)" d="M442 661Q442 572 478.0 498.5Q514 425 579.0 381.5Q644 338 731 338Q819 338 884.0 381.5Q949 425 985.0 498.5Q1021 572 1021 661Q1021 750 985.0 823.0Q949 896 884.0 940.0Q819 984 731 984Q644 984 579.0 940.0Q514 896 478.0 823.0Q442 750 442 661ZM38 661Q38 805 90.5 929.5Q143 1054 237.0 1147.0Q331 1240 457.5 1292.0Q584 1344 731 1344Q881 1344 1007.5 1292.0Q1134 1240 1227.5 1147.0Q1321 1054 1372.5 929.5Q1424 805 1424 661Q1424 516 1374.0 391.5Q1324 267 1231.5 173.5Q1139 80 1012.0 28.0Q885 -24 731 -24Q573 -24 445.5 28.0Q318 80 227.0 173.5Q136 267 87.0 391.5Q38 516 38 661Z"/><path transform="translate(8755 0) scale(1 -1)" d="M1550 0H1091L907 782H974L789 0H328L10 1320H456L586 512H581L803 1320H1077L1299 512H1294L1424 1320H1870Z"/></g></svg></a>
     </section>
     <script>
@@ -1293,14 +1460,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const gallery = document.querySelector('.mobile-slideshow');
     const frames = [...gallery.querySelectorAll('.mobile-slide')];
     const toggle = gallery.querySelector('.mobile-slide-toggle');
-    const mobileSlides = matchMedia('(max-width: 990px)');
+    const mobileSlides = matchMedia('all');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let current = 0, playing = !reduced.matches, timer, touch, busy = false;
     let inView = true, ignoreTapUntil = 0, queuedSwipe = 0;
     function stopTimer() { clearTimeout(timer); }
     function schedule() {
         stopTimer();
-        if (mobileSlides.matches && playing && !document.hidden && !touch && inView && !busy)
+        if (mobileSlides.matches && !matchMedia("(min-width: 991px)").matches && playing && !document.hidden && !touch && inView && !busy)
             timer = setTimeout(() => advance(1), 6500);
     }
     function prime(i) {
@@ -1386,6 +1553,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (Date.now()<ignoreTapUntil) return;
         playing=!playing; updateToggle(); schedule();
     });
+    gallery.querySelectorAll('[data-slide-step]').forEach(btn=>btn.addEventListener('click',()=>advance(Number(btn.dataset.slideStep),true)));
     toggle.addEventListener('keydown', e => {
         if (e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return;
         e.preventDefault(); advance(e.key==='ArrowRight'?1:-1, true);
@@ -1457,7 +1625,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="hero-intro mobile-hero-intro"><img src="DB3CFC0D-A5EA-46DC-9925-DC4E068C8BFF.png" width="8192" height="348" alt="Explore the diversity of fungi in the Gold Coast Hinterland"></div>
 
 
-    <!-- Fungi Field Notes -->
+    <main class="homepage-card-grid"><!-- Fungi Field Notes -->
     <div id="field-notes" class="section">
         <div class="text-column" style="max-width: 760px; text-align: center;">
             <p id="field-notes-preview" class="resource-preview">Level up your observations! Fungi Field Notes is an app that guides you through describing the fungi you find.<span id="field-notes-rest"> Copy your descriptions into iNaturalist, or save the app to your phone’s home screen to use it offline.</span> <button type="button" class="resource-toggle" aria-expanded="false" aria-controls="field-notes-rest" data-resource="Fungi Field Notes" hidden>Read more</button></p>
@@ -1486,17 +1654,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
 
     <div id="sessions" class="ticket-section">
-        <img src="13256DC4-B48A-40AC-80F0-B472E68FE802.png" alt="" class="circle-image">
+        <img src="3218EE3E-581B-49B4-87D7-EE5688CDF717.png" alt="" class="circle-image">
         <h2 class="title">Upcoming Sessions</h2>
 
         <div class="text-column">
-            <p class="tour-season-note"><p class="tour-season-note">Tours run predominately from February to June, during peak fungi season. Sessions are usually announced at short notice, since most fungi prefer specific weather conditions and we try to ensure there is a good variety on display. Join our mailing list to be the first to hear when new dates are announced.</p>
+            <p class="tour-season-note">Tours run predominately from February to June, during peak fungi season. Sessions are usually announced at short notice, since most fungi prefer specific weather conditions and we try to ensure there is a good variety on display. Join our mailing list to be the first to hear when new dates are announced.</p>
             <p>Adult $60 | Child $30 | Family $150</p>
         </div>
 
         <div class="ticket-buttons">
-            <a href="https://www.trybooking.com/au/event/eventlist/hinterlandfungi" class="ticket-button">View upcoming tour dates</a>
-            <a href="https://preview.mailerlite.io/forms/2859771/206432215947544469/share" class="ticket-button tour-alerts-button">Join mailing list</a>
+            <a href="https://www.trybooking.com/au/event/eventlist/hinterlandfungi" class="ticket-button"><span class="session-label-text">View upcoming tour dates</span><svg class="session-tagline-label" aria-hidden="true" focusable="false" viewBox="0 0 3381 278" width="3381" height="278"><svg x="0" width="137" height="278" viewBox="1961 38 137 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="159" width="47" height="278" viewBox="1894 38 47 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="228" width="137" height="278" viewBox="51 38 137 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><path transform="translate(387 0)" d="M17 20 L48 257 L87 117 L129 257 L160 20" fill="none" stroke="#342820" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/><svg x="657" width="138" height="278" viewBox="3560 38 138 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="817" width="137" height="278" viewBox="360 38 137 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="976" width="135" height="278" viewBox="5669 38 135 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="1133" width="137" height="278" viewBox="672 38 137 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><path transform="translate(1292 0)" d="M19 257 L24 21 L73 149 L124 20 L131 257" fill="none" stroke="#342820" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/><svg x="1465" width="47" height="278" viewBox="1894 38 47 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="1534" width="133" height="278" viewBox="3717 38 133 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="1689" width="135" height="278" viewBox="3872 38 135 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="1917" width="134" height="278" viewBox="1206 38 134 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="2073" width="137" height="278" viewBox="672 38 137 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="2232" width="138" height="278" viewBox="3560 38 138 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="2392" width="131" height="278" viewBox="830 38 131 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="2616" width="136" height="278" viewBox="1735 38 136 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="2774" width="133" height="278" viewBox="5982 38 133 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="2929" width="134" height="278" viewBox="1206 38 134 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="3085" width="137" height="278" viewBox="51 38 137 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="3244" width="137" height="278" viewBox="2425 38 137 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg></svg></a>
+            <a href="https://preview.mailerlite.io/forms/2859771/206432215947544469/share" class="ticket-button tour-alerts-button"><span class="session-label-text">Join mailing list</span><svg class="session-tagline-label" aria-hidden="true" focusable="false" viewBox="0 0 2113 278" width="2113" height="278"><path transform="translate(0 0)" d="M90 21 L90 209 Q90 254 59 257 Q25 261 20 223" fill="none" stroke="#342820" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/><svg x="138" width="137" height="278" viewBox="672 38 137 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="297" width="47" height="278" viewBox="1894 38 47 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="366" width="133" height="278" viewBox="3717 38 133 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><path transform="translate(592 0)" d="M19 257 L24 21 L73 149 L124 20 L131 257" fill="none" stroke="#342820" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/><svg x="765" width="133" height="278" viewBox="5982 38 133 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="920" width="47" height="278" viewBox="1894 38 47 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="989" width="133" height="278" viewBox="518 38 133 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="1144" width="47" height="278" viewBox="1894 38 47 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="1213" width="133" height="278" viewBox="3717 38 133 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="1368" width="135" height="278" viewBox="3872 38 135 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="1596" width="133" height="278" viewBox="518 38 133 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="1751" width="47" height="278" viewBox="1894 38 47 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="1820" width="137" height="278" viewBox="2425 38 137 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg><svg x="1979" width="134" height="278" viewBox="1206 38 134 278" overflow="hidden"><use href="#hf-tagline-glyph-source" filter="url(#hf-tagline-button-ink)"/></svg></svg></a>
         </div>
 
         <div class="poster">
@@ -1530,12 +1698,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 <div class="orientation-gallery" aria-label="Tour photos">
 <div class="orientation-grid" data-orientation="landscape" role="group" aria-label="Landscape photos">
-<button type="button" class="orientation-tile slideshow-repeat" data-photo="Macrolepiota dolichaula2.JPG" data-caption="Macrolepiota dolichaula" aria-label="Enlarge photo: Macrolepiota dolichaula"><picture><source media="(min-width: 991px)" srcset="Macrolepiota%20dolichaula2.JPG"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Macrolepiota dolichaula" loading="lazy" decoding="async"></picture></button>
-<button type="button" class="orientation-tile slideshow-repeat" data-photo="mycena interrupa.jpg" data-caption="Mycena interrupta" aria-label="Enlarge photo: Mycena interrupta"><picture><source media="(min-width: 991px)" srcset="mycena%20interrupa.jpg"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Mycena interrupta" loading="lazy" decoding="async"></picture></button>
-<button type="button" class="orientation-tile slideshow-repeat" data-photo="stinkhorn2.jpg" data-caption="Stinkhorn" aria-label="Enlarge photo: Stinkhorn"><picture><source media="(min-width: 991px)" srcset="stinkhorn2.jpg"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Stinkhorn" loading="lazy" decoding="async"></picture></button>
-<button type="button" class="orientation-tile slideshow-repeat" data-photo="Hericium novae-zealandiae.JPG" data-caption="Hericium novae-zealandiae" aria-label="Enlarge photo: Hericium novae-zealandiae"><picture><source media="(min-width: 991px)" srcset="Hericium%20novae-zealandiae.JPG"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Hericium novae-zealandiae" loading="lazy" decoding="async"></picture></button>
-<button type="button" class="orientation-tile slideshow-repeat" data-photo="Lactarius deliciosus.JPG" data-caption="Lactarius deliciosus" aria-label="Enlarge photo: Lactarius deliciosus"><picture><source media="(min-width: 991px)" srcset="Lactarius%20deliciosus.JPG"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Lactarius deliciosus" loading="lazy" decoding="async"></picture></button>
-<button type="button" class="orientation-tile slideshow-repeat" data-photo="62AFC512-9314-4ABE-80D4-B1D37F465035.jpeg" data-caption="Northern rhubarb bolete (Boletellus sp.)" aria-label="Enlarge photo: Northern rhubarb bolete (Boletellus sp.)"><picture><source media="(min-width: 991px)" srcset="62AFC512-9314-4ABE-80D4-B1D37F465035.jpeg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Northern rhubarb bolete (Boletellus sp.)" loading="lazy" decoding="async" width="4096" height="3072"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="DB149263-EC2F-411E-83E0-84406C10227B.jpeg" data-caption="Mucilaginous purple webcaps (Cortinarius sp.)" aria-label="Enlarge photo: Mucilaginous purple webcaps (Cortinarius sp.)"><picture><source media="(min-width: 991px)" srcset="DB149263-EC2F-411E-83E0-84406C10227B.jpeg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Mucilaginous purple webcaps (Cortinarius sp.)" loading="lazy" decoding="async" width="4032" height="3024"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="304E233C-8E6E-4F4C-9C77-E32C6EC333D2.jpeg" data-caption="Smooth chanterelles growing on the forest floor" aria-label="Enlarge photo: Smooth chanterelles growing on the forest floor"><picture><source media="(min-width: 991px)" srcset="304E233C-8E6E-4F4C-9C77-E32C6EC333D2.jpeg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Smooth chanterelles growing on the forest floor" loading="lazy" decoding="async" width="5184" height="3888"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="816103E9-CE9F-429A-B45C-71D62A76BCFB.jpeg" data-caption="Thomas examining two shaggy ink caps" aria-label="Enlarge photo: Thomas examining two shaggy ink caps"><picture><source media="(min-width: 991px)" srcset="816103E9-CE9F-429A-B45C-71D62A76BCFB.jpeg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Thomas examining two shaggy ink caps" loading="lazy" decoding="async" width="5184" height="3888"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Amanita%20egregia%20%28Greg%29.JPG" data-caption="Amanita egregia" aria-label="Enlarge photo: Amanita egregia"><picture><source media="(min-width: 991px)" srcset="Amanita%20egregia%20%28Greg%29.JPG"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Amanita egregia" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Amanita%20muscaria%20%28invasive%29.JPG" data-caption="Fly agaric (Amanita muscaria)" aria-label="Enlarge photo: Fly agaric (Amanita muscaria)"><picture><source media="(min-width: 991px)" srcset="Amanita%20muscaria%20%28invasive%29.JPG"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Fly agaric (Amanita muscaria)" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Clavulinopsis%20depokensis.jpg" data-caption="Clavulinopsis depokensis" aria-label="Enlarge photo: Clavulinopsis depokensis"><picture><source media="(min-width: 991px)" srcset="Clavulinopsis%20depokensis.jpg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Clavulinopsis depokensis" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Morchella%20australiana.JPG" data-caption="Australian morel (Morchella australiana)" aria-label="Enlarge photo: Australian morel (Morchella australiana)"><picture><source media="(min-width: 991px)" srcset="Morchella%20australiana.JPG"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Australian morel (Morchella australiana)" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="subs2.jpg" data-caption="A closer look at mushrooms in the field" aria-label="Enlarge photo: A closer look at mushrooms in the field"><picture><source media="(min-width: 991px)" srcset="subs2.jpg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="A closer look at mushrooms in the field" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Undescribe%20smooth%20Cantharellus%20sp.jpeg" data-caption="An undescribed smooth chanterelle" aria-label="Enlarge photo: An undescribed smooth chanterelle"><picture><source media="(min-width: 991px)" srcset="Undescribe%20smooth%20Cantharellus%20sp.jpeg"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="An undescribed smooth chanterelle" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Undescribed%20blonde%20morel.JPG" data-caption="An undescribed blonde morel" aria-label="Enlarge photo: An undescribed blonde morel"><picture><source media="(min-width: 991px)" srcset="Undescribed%20blonde%20morel.JPG"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="An undescribed blonde morel" loading="lazy" decoding="async"></picture></button><button type="button" class="orientation-tile slideshow-repeat" data-photo="Undescribed%20pink%20chanterelles.JPG" data-caption="Undescribed pink chanterelles" aria-label="Enlarge photo: Undescribed pink chanterelles"><picture><source media="(min-width: 991px)" srcset="Undescribed%20pink%20chanterelles.JPG"></source><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Undescribed pink chanterelles" loading="lazy" decoding="async"></picture></button>
+<button type="button" class="orientation-tile" data-photo="Macrolepiota dolichaula2.JPG" data-caption="Macrolepiota dolichaula" aria-label="Enlarge photo: Macrolepiota dolichaula"><img src="Macrolepiota%20dolichaula2.JPG" alt="Macrolepiota dolichaula" loading="lazy" decoding="async"></button>
+<button type="button" class="orientation-tile" data-photo="mycena interrupa.jpg" data-caption="Mycena interrupta" aria-label="Enlarge photo: Mycena interrupta"><img src="mycena%20interrupa.jpg" alt="Mycena interrupta" loading="lazy" decoding="async"></button>
+<button type="button" class="orientation-tile" data-photo="stinkhorn2.jpg" data-caption="Stinkhorn" aria-label="Enlarge photo: Stinkhorn"><img src="stinkhorn2.jpg" alt="Stinkhorn" loading="lazy" decoding="async"></button>
+<button type="button" class="orientation-tile" data-photo="Hericium novae-zealandiae.JPG" data-caption="Hericium novae-zealandiae" aria-label="Enlarge photo: Hericium novae-zealandiae"><img src="Hericium%20novae-zealandiae.JPG" alt="Hericium novae-zealandiae" loading="lazy" decoding="async"></button>
+<button type="button" class="orientation-tile" data-photo="Lactarius deliciosus.JPG" data-caption="Lactarius deliciosus" aria-label="Enlarge photo: Lactarius deliciosus"><img src="Lactarius%20deliciosus.JPG" alt="Lactarius deliciosus" loading="lazy" decoding="async"></button>
+<button type="button" class="orientation-tile" data-photo="62AFC512-9314-4ABE-80D4-B1D37F465035.jpeg" data-caption="Northern rhubarb bolete (Boletellus sp.)" aria-label="Enlarge photo: Northern rhubarb bolete (Boletellus sp.)"><img src="62AFC512-9314-4ABE-80D4-B1D37F465035.jpeg" alt="Northern rhubarb bolete (Boletellus sp.)" loading="lazy" decoding="async" width="4096" height="3072"></button><button type="button" class="orientation-tile" data-photo="DB149263-EC2F-411E-83E0-84406C10227B.jpeg" data-caption="Mucilaginous purple webcaps (Cortinarius sp.)" aria-label="Enlarge photo: Mucilaginous purple webcaps (Cortinarius sp.)"><img src="DB149263-EC2F-411E-83E0-84406C10227B.jpeg" alt="Mucilaginous purple webcaps (Cortinarius sp.)" loading="lazy" decoding="async" width="4032" height="3024"></button><button type="button" class="orientation-tile" data-photo="304E233C-8E6E-4F4C-9C77-E32C6EC333D2.jpeg" data-caption="Smooth chanterelles growing on the forest floor" aria-label="Enlarge photo: Smooth chanterelles growing on the forest floor"><img src="304E233C-8E6E-4F4C-9C77-E32C6EC333D2.jpeg" alt="Smooth chanterelles growing on the forest floor" loading="lazy" decoding="async" width="5184" height="3888"></button><button type="button" class="orientation-tile" data-photo="816103E9-CE9F-429A-B45C-71D62A76BCFB.jpeg" data-caption="Thomas examining two shaggy ink caps" aria-label="Enlarge photo: Thomas examining two shaggy ink caps"><img src="816103E9-CE9F-429A-B45C-71D62A76BCFB.jpeg" alt="Thomas examining two shaggy ink caps" loading="lazy" decoding="async" width="5184" height="3888"></button><button type="button" class="orientation-tile" data-photo="Amanita%20egregia%20%28Greg%29.JPG" data-caption="Amanita egregia" aria-label="Enlarge photo: Amanita egregia"><img src="Amanita%20egregia%20%28Greg%29.JPG" alt="Amanita egregia" loading="lazy" decoding="async"></button><button type="button" class="orientation-tile" data-photo="Amanita%20muscaria%20%28invasive%29.JPG" data-caption="Fly agaric (Amanita muscaria)" aria-label="Enlarge photo: Fly agaric (Amanita muscaria)"><img src="Amanita%20muscaria%20%28invasive%29.JPG" alt="Fly agaric (Amanita muscaria)" loading="lazy" decoding="async"></button><button type="button" class="orientation-tile" data-photo="Clavulinopsis%20depokensis.jpg" data-caption="Clavulinopsis depokensis" aria-label="Enlarge photo: Clavulinopsis depokensis"><img src="Clavulinopsis%20depokensis.jpg" alt="Clavulinopsis depokensis" loading="lazy" decoding="async"></button><button type="button" class="orientation-tile" data-photo="Morchella%20australiana.JPG" data-caption="Australian morel (Morchella australiana)" aria-label="Enlarge photo: Australian morel (Morchella australiana)"><img src="Morchella%20australiana.JPG" alt="Australian morel (Morchella australiana)" loading="lazy" decoding="async"></button><button type="button" class="orientation-tile" data-photo="subs2.jpg" data-caption="A closer look at mushrooms in the field" aria-label="Enlarge photo: A closer look at mushrooms in the field"><img src="subs2.jpg" alt="A closer look at mushrooms in the field" loading="lazy" decoding="async"></button><button type="button" class="orientation-tile" data-photo="Undescribe%20smooth%20Cantharellus%20sp.jpeg" data-caption="An undescribed smooth chanterelle" aria-label="Enlarge photo: An undescribed smooth chanterelle"><img src="Undescribe%20smooth%20Cantharellus%20sp.jpeg" alt="An undescribed smooth chanterelle" loading="lazy" decoding="async"></button><button type="button" class="orientation-tile" data-photo="Undescribed%20blonde%20morel.JPG" data-caption="An undescribed blonde morel" aria-label="Enlarge photo: An undescribed blonde morel"><img src="Undescribed%20blonde%20morel.JPG" alt="An undescribed blonde morel" loading="lazy" decoding="async"></button><button type="button" class="orientation-tile" data-photo="Undescribed%20pink%20chanterelles.JPG" data-caption="Undescribed pink chanterelles" aria-label="Enlarge photo: Undescribed pink chanterelles"><img src="Undescribed%20pink%20chanterelles.JPG" alt="Undescribed pink chanterelles" loading="lazy" decoding="async"></button>
 </div>
 <div class="orientation-grid" data-orientation="portrait" role="group" aria-label="Portrait photos">
 <button type="button" class="orientation-tile" data-photo="muscariaselfie.jpg" data-caption="Thomas holding a fly agaric mushroom" aria-label="Enlarge photo: Thomas holding a fly agaric mushroom"><img src="muscariaselfie.jpg" alt="Thomas holding a fly agaric mushroom" width="1152" height="1536" loading="lazy" decoding="async"></button>
@@ -1564,7 +1732,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
     </div>
 
-    <footer>
+    </main><footer>
         <p>Email: <a href="mailto:hinterlandfungi@gmail.com">hinterlandfungi@gmail.com</a></p>
         <div class="social-container">
             <a href="https://www.instagram.com/hinterlandfungi" target="_blank">
@@ -1575,7 +1743,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </a>
         </div>
         <div class="logo-container">
-            <img class="logo-web-colour" src="13256DC4-B48A-40AC-80F0-B472E68FE802.png" alt="Hinterland Fungi Logo">
+            <img class="logo-web-colour" src="3218EE3E-581B-49B4-87D7-EE5688CDF717.png" alt="Hinterland Fungi Logo">
         </div>
         <p style="margin-top: 10px;">ABN: 96 165 730 155</p>
         <p>© 2024 Hinterland Fungi. All rights reserved.</p>
@@ -1594,7 +1762,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="terms-modal-content">
             <span class="close" onclick="closeTermsModal()">&times;</span>
             <div class="logo-container">
-                <img class="logo-web-colour" src="13256DC4-B48A-40AC-80F0-B472E68FE802.png" alt="Hinterland Fungi Logo">
+                <img class="logo-web-colour" src="3218EE3E-581B-49B4-87D7-EE5688CDF717.png" alt="Hinterland Fungi Logo">
             </div>
             <h2>Terms &amp; Conditions</h2>
             <p>By purchasing a ticket you agree to receive information about the event by email from the event organiser.</p>
@@ -1694,7 +1862,7 @@ window.matchMedia('(max-width: 990px)').addEventListener('change',closeNav);
 let previous=Math.max(0,window.scrollY),lastDirection=0,travel=0,queued=false;
 function syncMast(){
   queued=false;
-  if (hoverDesktop.matches) return;
+  if (window.matchMedia('(min-width: 991px)').matches) return;
   const y=Math.max(0,window.scrollY),dy=y-previous;
   previous=y;
   if(!dy)return;
@@ -1707,7 +1875,7 @@ function syncMast(){
   }
 }
 window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(syncMast);}}, {passive:true});
-    const hoverDesktop = window.matchMedia('(min-width: 991px) and (hover: hover) and (pointer: fine)');
+    const hoverDesktop = window.matchMedia('not all');
 const hoverFrame = document.querySelector('.hover-menu');
 const peek = hoverFrame.querySelector('.menu-peek');
 let hideTimer;
@@ -1798,7 +1966,6 @@ syncHoverMode();
 (() => {
     const gallery = document.querySelector('.orientation-gallery');
     if (!gallery) return;
-    const mobile = matchMedia('(max-width: 990px)');
     function orient(img) {
         if (!img.naturalWidth || img.currentSrc.startsWith('data:')) return;
         const tile = img.closest('.orientation-tile');
@@ -1809,7 +1976,6 @@ syncHoverMode();
     gallery.querySelectorAll('img').forEach(img => {
         img.addEventListener('load', () => orient(img));
         img.addEventListener('error', () => {
-            if (mobile.matches && img.closest('.slideshow-repeat')) return;
             img.closest('.orientation-tile').hidden = true;
         });
         if (img.complete) orient(img);
@@ -1820,5 +1986,33 @@ syncHoverMode();
     });
 })();
 </script>
-</body>
+<script>
+(() => {
+ const grid=document.querySelector('.homepage-card-grid');
+ const desktop=matchMedia('(min-width:991px)');
+ const gallery=document.querySelector('.mobile-slideshow');
+ const anchor=document.createComment('Slideshow position on mobile');
+ gallery.before(anchor);
+ const position=()=>{if(desktop.matches) {if(gallery.parentNode!==grid) grid.prepend(gallery);} else if(gallery.parentNode===grid) anchor.after(gallery);};
+ position();
+ const cards=[...new Set([...grid.children,gallery])];
+ const update=()=>{
+  position();
+  if(!desktop.matches) return;
+  const top=Math.max(document.querySelector('#field-notes').offsetHeight,document.querySelector('#afdi').offsetHeight);
+  cards.forEach((card)=>{
+   const span=Math.ceil(((card.matches('#field-notes,#afdi') ? top : card.getBoundingClientRect().height)+18)/2);
+   card.style.setProperty('--tile-span',String(span));
+  });
+ };
+ if ('ResizeObserver' in window) {
+  const ro=new ResizeObserver(update);
+  cards.forEach(card=>ro.observe(card));
+ }
+ window.addEventListener('resize',update);
+ window.addEventListener('load',update,{once:true});
+ document.fonts?.ready.then(update);
+ update();
+})();
+</script></body>
 </html>

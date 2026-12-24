@@ -1380,6 +1380,79 @@ footer a { color:#faf4e9; }
         }
     }
 </style>
+<style id="hinterland-useful-links">
+    #useful-links .more-links-toggle {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        min-height: 44px;
+        padding: 9px 20px;
+        margin: 14px auto 0;
+        font: inherit;
+        font-size: .95rem;
+        font-weight: 700;
+        color: var(--badge-cream);
+        background: var(--accent-dark);
+        border: 1px solid var(--accent);
+        border-radius: 8px;
+        cursor: pointer;
+        text-align: center;
+    }
+    #useful-links .more-links-toggle[hidden],
+    #useful-links .extra-link[hidden] { display: none !important; }
+    #useful-links .more-links-toggle:hover { background: #3f6050; }
+    #useful-links .more-links-toggle:focus-visible {
+        outline: 2px solid #b5cfbe;
+        outline-offset: 3px;
+    }
+
+    .mushroom-bullet-list img,
+    #useful-links .link-bullet {
+        filter: invert(1) url(#hf-mono-cream);
+    }
+    #useful-links .link-bullet {
+        width: 15px;
+        height: 15px;
+        object-fit: contain;
+        align-self: center;
+    }
+
+    #useful-links .links-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0,1fr);
+        gap: 0 24px;
+    }
+    #useful-links .links-list li {
+        min-width: 0;
+        border-top: 1px solid rgba(181,207,190,.22);
+    }
+    #useful-links .links-list a {
+        color: #b5cfbe;
+        text-decoration: none;
+        display: grid;
+        grid-template-columns: 15px minmax(0,1fr);
+        align-items: center;
+        gap: 12px;
+        padding: 8px 4px;
+        min-height: 44px;
+        line-height: 1.35;
+    }
+    #useful-links .links-list a > span { min-width: 0; }
+    #useful-links .links-list a strong {
+        display:block; font-weight:700; font-size:.875rem; line-height:1.3;
+    }
+    #useful-links .links-list a:hover strong,
+    #useful-links .links-list a:focus-visible strong { text-decoration:underline; }
+    #useful-links .links-list a:focus-visible {
+        outline:2px solid #b5cfbe; outline-offset:2px; border-radius:4px;
+    }
+    @media (min-width: 720px) {
+        #useful-links .links-list {grid-template-columns:repeat(2,minmax(0,1fr));}
+    }
+</style>
 </head>
 <body id="top"><div class="badge-green-bokeh" aria-hidden="true"></div><div class="desktop-bg-tone"><svg class="bark-backdrop" aria-hidden="true" focusable="false" viewBox="16 85 224 755" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><image href="https://www.hinterlandfungi.com/62AFC512-9314-4ABE-80D4-B1D37F465035.jpeg" width="1200" height="900"/></svg></div>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
@@ -1664,18 +1737,6 @@ footer a { color:#faf4e9; }
         </div>
     </div>
 
-    <!-- Australian Fungal Diversity Initiative -->
-    <div id="afdi" class="section">
-        <div class="text-column" style="max-width: 760px; text-align: center;">
-            <p id="afdi-preview" class="resource-preview">AFDI is a project led by a group of citizen mycologists documenting and DNA sequencing macrofungi across Australia.<span id="afdi-rest"> Click the link to find out how you can support the pproject.</span> <button type="button" class="resource-toggle" aria-expanded="false" aria-controls="afdi-rest" data-resource="AFDI" hidden>Read more</button></p>
-            <a href="https://ausfungi.org/" aria-label="Visit the Australian Fungal Diversity Initiative"
-               style="display: flex; align-items: center; justify-content: center;
-                      background: var(--accent-dark); border-radius: 10px; padding: 6px 18px;">
-                <img src="https://www.hinterlandfungi.com/IMG_6492.png" alt="Australian Fungal Diversity Initiative"
-                     style="display: block; width: 87.5px; max-width: 100%; height: auto;">
-            </a>
-        </div>
-    </div>
 
     <div id="sessions" class="ticket-section">
         <img src="./E7EC004A-7392-4C74-92AF-8FD03753EB4C.png" alt="" class="circle-image sessions-chanterelle" width="70" height="70" decoding="async">
@@ -1773,7 +1834,48 @@ footer a { color:#faf4e9; }
         </div>
     </div>
 
-    </main><footer>
+    </main>
+    <section id="useful-links" class="section" aria-labelledby="useful-links-title">
+        <h2 class="title" id="useful-links-title">Useful Links</h2>
+        <div class="text-column">
+            <ul id="useful-links-list" class="links-list">
+                <li><a href="https://ausfungi.org/" target="_blank" rel="noopener noreferrer"><img class="link-bullet" src="https://www.hinterlandfungi.com/7D676795-0A60-4C01-B963-E78625760AB4.png" alt="" width="15" height="15" aria-hidden="true"><span><strong>Australian Fungal Diversity Initiative (AFDI)</strong></span></a></li>
+                <li><a href="https://www.hinterlandfungi.com/fieldnotes"><img class="link-bullet" src="https://www.hinterlandfungi.com/7D676795-0A60-4C01-B963-E78625760AB4.png" alt="" width="15" height="15" aria-hidden="true"><span><strong>Fungi Field Notes</strong></span></a></li>
+                <li class="extra-link"><a href="https://partialveil.com/" target="_blank" rel="noopener noreferrer"><img class="link-bullet" src="https://www.hinterlandfungi.com/7D676795-0A60-4C01-B963-E78625760AB4.png" alt="" width="15" height="15" aria-hidden="true"><span><strong>Partial Veil · Jeremy Hegge</strong></span></a></li>
+                <li class="extra-link"><a href="https://events.humanitix.com/host/belly-of-the-world-mushrooms" target="_blank" rel="noopener noreferrer"><img class="link-bullet" src="https://www.hinterlandfungi.com/7D676795-0A60-4C01-B963-E78625760AB4.png" alt="" width="15" height="15" aria-hidden="true"><span><strong>Belly of the World Mushrooms · Martin Martini</strong></span></a></li>
+                <li class="extra-link"><a href="https://www.trybooking.com/au/event/eventlist/fungiandtrees" target="_blank" rel="noopener noreferrer"><img class="link-bullet" src="https://www.hinterlandfungi.com/7D676795-0A60-4C01-B963-E78625760AB4.png" alt="" width="15" height="15" aria-hidden="true"><span><strong>Fungi &amp; Tree Tours · Tracie MacVean and Tristan Black</strong></span></a></li>
+                <li class="extra-link"><a href="https://qldfungi.org.au/" target="_blank" rel="noopener noreferrer"><img class="link-bullet" src="https://www.hinterlandfungi.com/7D676795-0A60-4C01-B963-E78625760AB4.png" alt="" width="15" height="15" aria-hidden="true"><span><strong>Queensland Mycological Society (QMS)</strong></span></a></li>
+                <li class="extra-link"><a href="https://gecko.org.au/" target="_blank" rel="noopener noreferrer"><img class="link-bullet" src="https://www.hinterlandfungi.com/7D676795-0A60-4C01-B963-E78625760AB4.png" alt="" width="15" height="15" aria-hidden="true"><span><strong>Gecko Environment Council</strong></span></a></li>
+                <li class="extra-link"><a href="https://friendsofparksqld.org/springbrook-weedbusters/" target="_blank" rel="noopener noreferrer"><img class="link-bullet" src="https://www.hinterlandfungi.com/7D676795-0A60-4C01-B963-E78625760AB4.png" alt="" width="15" height="15" aria-hidden="true"><span><strong>Springbrook Weedbusters</strong></span></a></li>
+                <li class="extra-link"><a href="https://rainbowregen.com.au/" target="_blank" rel="noopener noreferrer"><img class="link-bullet" src="https://www.hinterlandfungi.com/7D676795-0A60-4C01-B963-E78625760AB4.png" alt="" width="15" height="15" aria-hidden="true"><span><strong>Rainbow Regen</strong></span></a></li>
+                <li class="extra-link"><a href="https://www.coexistaus.org/join-a-collective" target="_blank" rel="noopener noreferrer"><img class="link-bullet" src="https://www.hinterlandfungi.com/7D676795-0A60-4C01-B963-E78625760AB4.png" alt="" width="15" height="15" aria-hidden="true"><span><strong>Co-Exist Gold Coast</strong></span></a></li>
+                <li class="extra-link"><a href="https://www.facebook.com/groups/1462936457145846" target="_blank" rel="noopener noreferrer"><img class="link-bullet" src="https://www.hinterlandfungi.com/7D676795-0A60-4C01-B963-E78625760AB4.png" alt="" width="15" height="15" aria-hidden="true"><span><strong>Australia &amp; New Zealand Fungus Identification (ANZFI)</strong></span></a></li>
+                <li class="extra-link"><a href="https://www.inaturalist.org/" target="_blank" rel="noopener noreferrer"><img class="link-bullet" src="https://www.hinterlandfungi.com/7D676795-0A60-4C01-B963-E78625760AB4.png" alt="" width="15" height="15" aria-hidden="true"><span><strong>iNaturalist</strong></span></a></li>
+            </ul>
+            <button id="more-links-toggle" class="more-links-toggle" type="button" aria-controls="useful-links-list" aria-expanded="false" hidden>Show more links +</button>
+        </div>
+        <script>
+(() => {
+    const button = document.getElementById('more-links-toggle');
+    const list = document.getElementById('useful-links-list');
+    if (!button || !list) return;
+    const extras = list.querySelectorAll('.extra-link');
+    const setExpanded = (expanded) => {
+        extras.forEach(item => { item.hidden = !expanded; });
+        button.setAttribute('aria-expanded', String(expanded));
+        button.textContent = expanded ? 'Show fewer links −' : 'Show more links +';
+    };
+    button.addEventListener('click', () => {
+        const expanded = button.getAttribute('aria-expanded') !== 'true';
+        setExpanded(expanded);
+        if (!expanded) button.scrollIntoView({block: 'nearest', behavior: 'auto'});
+    });
+    setExpanded(false);
+    button.hidden = false;
+})();
+        </script>
+    </section>
+    <footer>
         <p>Email: <a href="mailto:hinterlandfungi@gmail.com">hinterlandfungi@gmail.com</a></p>
         <div class="social-container">
             <a href="https://www.instagram.com/hinterlandfungi" target="_blank">
@@ -2031,9 +2133,8 @@ syncHoverMode();
  const update=()=>{
   position();
   if(!desktop.matches) return;
-  const top=Math.max(document.querySelector('#field-notes').offsetHeight,document.querySelector('#afdi').offsetHeight);
   cards.forEach((card)=>{
-   const span=Math.ceil(((card.matches('#field-notes,#afdi') ? top : card.getBoundingClientRect().height)+18)/2);
+   const span=Math.ceil((card.getBoundingClientRect().height+18)/2);
    card.style.setProperty('--tile-span',String(span));
   });
  };
